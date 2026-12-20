@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b25">
+<title>社工來去走走｜線上取暖充電站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#102b25;--cream:#fff1d5;--muted:#b9c9bb;--gold:#e9be72;--tone:#edbc63;--rgb:237,188,99;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC",system-ui,sans-serif}
+body{margin:0;background:#091b17;color:var(--cream);font-family:var(--sans);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #ffe2a4;outline-offset:4px}
+.shell{position:relative;isolation:isolate;overflow:hidden;max-width:480px;margin:auto;min-height:100svh;padding:0 22px max(22px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 4% 10%,#924b3d77,transparent 28%),radial-gradient(ellipse at 96% 20%,#9d773b66,transparent 27%),radial-gradient(ellipse at 50% 33%,#285542 0%,transparent 55%),linear-gradient(165deg,#183b2f,#102b25 58%,#0c221d);border-inline:1px solid #294237}
+.sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.spark{position:absolute;color:#e9be72;opacity:.65;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.8)}}
+.garland{width:100%;height:55px;display:block;margin:auto;overflow:visible}
+header{text-align:center}
+.brand{display:inline-flex;align-items:center;gap:7px;letter-spacing:.18em;font-size:11px;font-weight:700;color:var(--gold);border:1px solid #79653e;border-radius:30px;padding:5px 12px;background:linear-gradient(135deg,#66362d,#392a22);box-shadow:0 0 15px #e3ae4b30}
+h1,h2,p{margin:0}
+h1{font-family:var(--serif);font-size:clamp(27px,7.2vw,36px);font-weight:900;letter-spacing:.025em;line-height:1.35;margin:14px 0 7px}
+.subtitle{color:#d0d9ca;font-size:14px;line-height:1.75}
+.instrument{margin-top:23px;border:1px solid #52705b;border-radius:25px;padding:19px 19px 17px;background:linear-gradient(145deg,#213d32e8,#142c24f2);box-shadow:0 12px 30px #06171155,inset 0 1px #ffffff14}
+.eyebrow{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:11px;letter-spacing:.16em;font-weight:700}
+.eyebrow span:last-child{letter-spacing:.06em;color:#a8b9a8;font-size:10px}
+.battery-wrap{padding:25px 7px 11px}
+.battery{position:relative;height:112px;border:3px solid #b7c7af;border-radius:22px;padding:7px;margin-right:12px;background:#0b211a;box-shadow:0 0 20px rgba(var(--rgb),.13),inset 0 0 10px #0005}
+.battery:after{content:"";position:absolute;left:100%;top:32%;height:36%;width:10px;border:2px solid #b7c7af;border-left:0;border-radius:0 6px 6px 0;background:#607660}
+.liquid{position:absolute;left:7px;top:7px;bottom:7px;width:calc((100% - 14px) * var(--level));border-radius:13px;background:linear-gradient(180deg,rgba(255,255,255,.36),transparent 55%),var(--tone);box-shadow:0 0 18px rgba(var(--rgb),.42);transition:width .42s ease,background-color .4s ease,box-shadow .4s ease;overflow:hidden}
+.liquid:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 18px,#ffffff15 19px 21px,transparent 22px 36px)}
+.percent{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:49px;font-weight:800;letter-spacing:-.06em;color:#fff8e8;text-shadow:0 2px 8px #14251dcc;font-variant-numeric:tabular-nums}
+.percent small{font-size:26px;margin-left:3px;letter-spacing:0}
+.percent.bump{animation:bump .22s ease}
+@keyframes bump{50%{transform:scale(1.06)}}
+.status{display:table;margin:6px auto 18px;color:var(--tone);border:1px solid rgba(var(--rgb),.48);background:rgba(var(--rgb),.1);padding:6px 10px;border-radius:30px;font-size:13px;font-weight:700;transition:color .3s}
+.range-label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--cream)}
+.range-label output{color:var(--tone);font-size:12px}
+input[type=range]{display:block;width:100%;margin:13px 0 0;appearance:none;-webkit-appearance:none;background:transparent;height:29px;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(to right,var(--tone) 0 var(--pct),#476052 var(--pct) 100%)}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(to right,var(--tone) 0 var(--pct),#476052 var(--pct) 100%)}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:25px;height:25px;margin-top:-8.5px;border-radius:50%;background:#fff1d5;border:4px solid var(--tone);box-shadow:0 2px 7px #0007}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff1d5;border:4px solid var(--tone)}
+.ticks{display:flex;justify-content:space-between;color:#aebfb0;font-size:10px;position:relative;padding-top:8px}
+.ticks:before{content:"";position:absolute;top:0;left:1%;right:1%;height:4px;background:repeating-linear-gradient(to right,#879b88 0 1px,transparent 1px calc(100% / 20))}
+.micro{margin-top:15px;color:#bdcaba;font-size:13px;line-height:1.65;min-height:43px}
+.primary,.secondary{width:100%;border-radius:15px;min-height:50px;font-weight:700;padding:12px 9px}
+.primary{border:1px solid #ffe3a9;background:linear-gradient(150deg,#ffe0a1,#e7b966);color:#302416;box-shadow:0 5px 0 #9b7138,0 9px 22px #0004;margin-top:20px}
+.primary:active,.secondary:active{transform:translateY(2px)}
+.secondary{border:1px solid #607562;color:var(--cream);background:#203c30}
+.foot{text-align:center;color:#a8b9a7;font-size:11px;letter-spacing:.07em;line-height:1.8;margin:21px 0 0}
+[hidden]{display:none!important}
+.result{margin-top:22px;perspective:1000px}
+.result-card{position:relative;overflow:hidden;border:1px solid var(--tone);border-radius:25px;padding:24px 20px;background:linear-gradient(150deg,rgba(var(--rgb),.17),#173329 65%);box-shadow:0 0 24px rgba(var(--rgb),.16)}
+.result-card.egg{background:radial-gradient(ellipse at top,#263f61,#0c1c34 75%);border-color:#e9be72;box-shadow:0 0 28px #e9be7244}
+.badge{display:inline-block;border:1px solid rgba(var(--rgb),.55);border-radius:24px;padding:6px 11px;font-size:12px;color:var(--tone);font-weight:700}
+.level-caption{margin-top:9px;color:var(--tone);font-size:14px;font-weight:700}
+.card-art{display:block;width:150px;height:112px;margin:10px auto 0;filter:drop-shadow(0 0 12px #e6b96c35)}
+.card-kicker{margin-top:12px;font-size:11px;letter-spacing:.18em;color:var(--gold)}
+h2{font:700 clamp(23px,6.3vw,32px)/1.45 var(--serif);overflow-wrap:anywhere;margin:8px 0 15px}
+.prescription{font-size:16px;line-height:1.9;color:#f1e8d5}
+.reminder{border-top:1px solid #ffffff33;margin-top:22px;padding-top:15px;font-size:14px;line-height:1.8;color:#d9e0cf}
+.reminder strong{display:block;color:var(--gold);font-size:12px;letter-spacing:.1em;margin-bottom:4px}
+.watermark{margin-top:20px;color:#c6b58f;font-size:12px}
+.actions{display:grid;gap:11px;margin-top:16px}
+.actions .primary{margin:0}
+.overlay{position:fixed;inset:0;z-index:5;background:#06140fdd;display:grid;place-items:center;padding:18px}
+.dialog{width:min(100%,420px);max-height:94svh;overflow:auto;background:#173329;border:1px solid #5e735b;border-radius:22px;padding:16px;box-shadow:0 12px 50px #0008}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:700}
+.close{border:1px solid #75826d;border-radius:50%;width:36px;height:36px;background:transparent;color:var(--cream)}
+#previewImage{display:block;max-width:100%;max-height:59svh;width:auto;height:auto;margin:auto;border-radius:12px}
+.dialog .primary{margin-top:12px;display:block;text-align:center;text-decoration:none}
+.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:9px}
+.loading{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:#0d251eea;text-align:center;color:var(--gold)}
+.loader{width:78px;height:38px;border:2px solid var(--gold);border-radius:9px;padding:4px;margin:0 auto 14px}
+.loader i{display:block;height:100%;background:var(--gold);border-radius:4px;animation:charge .8s ease forwards}
+@keyframes charge{from{width:0}to{width:100%}}
+/* 對摺賀卡：沿中央摺線往上展開。 */
+.card-upper{display:grid;grid-template-rows:1fr;position:relative;z-index:2}
+.card-top{position:relative;min-height:0;overflow:hidden;padding:0 0 13px}
+.card-cover{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 28%,#486447,#19372b 70%);border:1px solid #e4bd76;transform-origin:top center;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;color:#ffe0a0;text-align:center}
+.card-cover:before{content:"";position:absolute;inset:8px;border:1px solid #e3be755e;border-radius:11px;pointer-events:none}
+.cover-decoration{width:86px;height:72px;margin:0 0 5px}
+.cover-label{font:700 21px/1.4 var(--serif)}
+.cover-sub{font-size:12px;letter-spacing:.14em;margin-top:4px;color:#e3c791}
+.fold-page{display:grid;grid-template-rows:1fr;position:relative;z-index:1}
+.fold-content{min-height:0;overflow:hidden;transform-origin:bottom center}
+.flip .card-cover{visibility:visible;animation:unfoldCover 4s cubic-bezier(.35,.02,.2,1) both}
+.flip .fold-page{animation:unfoldHeight 4s ease both}
+.flip .fold-content{animation:unfoldPage 4s ease both}
+@keyframes unfoldCover{
+ 0%,12%{transform:perspective(1000px) rotateX(0deg);opacity:1;visibility:visible}
+ 65%{transform:perspective(1000px) rotateX(125deg);opacity:1;visibility:visible}
+ 90%,100%{transform:perspective(1000px) rotateX(180deg);opacity:0;visibility:hidden}
+}
+@keyframes unfoldHeight{0%,15%{grid-template-rows:0fr}100%{grid-template-rows:1fr}}
+@keyframes unfoldPage{0%,20%{transform:perspective(1000px) rotateX(-85deg);opacity:0}75%{opacity:1}100%{transform:perspective(1000px) rotateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.flip .card-cover{display:none}.flip .fold-page,.flip .fold-content{animation:none}}
+
+/* 聖誕飾景保持在內容後方，避免遮住滑桿與文字。 */
+.christmas-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.christmas-decor .flake{position:absolute;color:#d7eee3;opacity:.52;text-shadow:0 0 9px #b8e5db;animation:drift 7s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(4px,9px) rotate(18deg);opacity:.32}}
+.christmas-decor .ornament{position:absolute;top:85px;width:15px;height:20px;border-radius:48% 48% 55% 55%;box-shadow:inset 3px 2px 4px #ffffff66,0 0 10px #f6be6b44;opacity:.85}
+.ornament:before{content:"";position:absolute;top:-5px;left:5px;width:5px;height:5px;border-radius:2px;background:#d7b36f}
+.ornament:after{content:"";position:absolute;bottom:100%;left:7px;height:70px;width:1px;background:#c6a66f88}
+.shell:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#d8eee955 1px,transparent 2px),radial-gradient(circle,#eac47b55 1px,transparent 2px);background-size:37px 49px,71px 83px;background-position:8px 12px,24px 30px;mask-image:linear-gradient(#000,transparent 85%)}
+.garland{height:68px;filter:drop-shadow(0 3px 5px #0004)}
+.christmas-decor .winter-scene{position:absolute;bottom:0;left:0;width:100%;height:130px;opacity:.65}
+.foot{color:#e1c694;text-shadow:0 1px 4px #12271e}
+
+@media(min-width:481px){.shell{box-shadow:0 0 70px #0006}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 聖誕開場頁 */
+.intro{padding:4px 0 12px;text-align:center}
+.intro-art{display:block;width:100%;height:auto;max-height:310px;margin:8px auto 14px;overflow:visible}
+.intro h1{margin:13px 0 8px}
+.intro-copy{margin:20px 0 0;text-align:left;padding:20px;border:1px solid #6d7959;border-radius:22px;background:linear-gradient(145deg,#294537ee,#173027ee);box-shadow:0 12px 26px #06171144}
+.intro-copy p{font-size:15px;line-height:1.9;color:#f1e8d5}
+.intro-copy p+p{margin-top:12px}
+.intro-count{color:#ffdb90;font-weight:800;font-size:1.18em}
+.intro-guide{margin-top:17px;border-top:1px solid #82907166;padding-top:14px}
+.intro-guide>strong{display:block;color:var(--gold);font-size:12px;letter-spacing:.12em;margin-bottom:5px}
+.intro .primary{margin-top:19px}
+.intro-note{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.7}
+.back-intro{border:0;background:transparent;color:#d0c29f;font-size:12px;padding:8px 0;margin-top:8px}
+.station h1:focus,.intro h1:focus{outline:none}
+
+
+/* 拆開年末信封 */
+.card-transition-out{animation:cardExit .32s ease both;pointer-events:none}
+@keyframes cardExit{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}
+.unseal.arrive{animation:envelopeArrive .7s cubic-bezier(.2,.7,.25,1) both}
+@keyframes envelopeArrive{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.unseal{text-align:center;margin:25px 0 0;padding:20px 12px;border:1px solid #647c60;border-radius:24px;background:linear-gradient(150deg,#284436,#152d24)}
+.unseal h2{margin:9px 0 4px;font-size:24px}
+.unseal p{font-size:14px;color:var(--muted);line-height:1.7}
+.envelope-scene{width:min(100%,300px);height:205px;margin:30px auto 14px;position:relative;perspective:900px}
+.envelope{position:absolute;inset:25px 0 0;filter:drop-shadow(0 12px 12px #071b1466)}
+.env-back{position:absolute;inset:0;border-radius:12px;background:linear-gradient(145deg,#ad493e,#752e29);border:1px solid #e39a72}
+.env-letter{position:absolute;left:9%;right:9%;bottom:7%;height:78%;border-radius:9px;background:linear-gradient(150deg,#fff3d8,#e7c995);color:#704c2e;border:1px solid #d6aa69;display:grid;place-content:center;gap:6px;font-family:var(--serif);font-weight:700;transition:transform 1.05s cubic-bezier(.2,.7,.25,1);z-index:1}
+.env-letter span{font-size:28px;color:#b75b45}
+.env-pocket{position:absolute;inset:0;z-index:3;clip-path:polygon(0 18%,50% 62%,100% 18%,100% 100%,0 100%);border-radius:0 0 12px 12px;background:linear-gradient(160deg,#c96952,#a34036)}
+.env-pocket:after{content:"";position:absolute;inset:0;clip-path:polygon(0 100%,48% 53%,100% 100%);background:linear-gradient(140deg,#d77b5f,#ad493b)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:61%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#d87e61,#b34f40);transform-origin:top center;transition:transform .85s ease,z-index 0s .85s;z-index:4}
+.env-seal{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:5;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#ffe1a0,#c98e3f);border:2px solid #f6d38e;color:#85492e;font-size:20px;box-shadow:0 2px 6px #592d25aa;transition:opacity .2s}
+.unsealing .env-flap{transform:rotateX(175deg);z-index:0}
+.letter-sliding .env-letter{transform:translateY(-65px)}
+.unseal.farewell{animation:cardExit .45s ease both;pointer-events:none}
+.unsealing .env-seal{opacity:0}
+.unseal .primary{margin-top:9px}
+
+
+/* 進站前的聖誕充電過場 */
+.charge-screen{text-align:center;margin:35px 0 20px;padding:30px 16px;border:1px solid #687b5e;border-radius:25px;background:radial-gradient(ellipse at 50% 35%,#50623b88,transparent 65%),linear-gradient(150deg,#284435,#152d24)}
+.charge-screen h2{font-size:25px;margin:12px 0 5px}
+.charge-screen p{font-size:14px;color:var(--muted);line-height:1.7}
+.charge-visual{position:relative;width:min(85%,255px);height:120px;margin:24px auto 18px;display:grid;place-items:center}
+.charge-battery{position:relative;width:100%;height:83px;border:3px solid #f3d295;border-radius:19px;padding:7px;background:#122c21;box-shadow:0 0 18px #e6b96833,inset 0 0 12px #0005}
+.charge-battery:after{content:"";position:absolute;left:100%;top:30%;width:9px;height:35%;background:#e5bf78;border-radius:0 5px 5px 0}
+.charge-fill{height:100%;border-radius:10px;background:linear-gradient(180deg,#ffe7aa,#e7b55f 65%,#d89443);box-shadow:0 0 20px #f3bd6b88;transform-origin:left;animation:fillWarmth 1.9s cubic-bezier(.25,.55,.25,1) both}
+.charge-bolt{position:absolute;inset:0;display:grid;place-items:center;color:#704828;font-size:35px;font-weight:800;text-shadow:0 1px 1px #fff6;opacity:0;animation:boltGlow 1.9s ease both}
+.charge-star{position:absolute;color:#f3ce83;font-size:17px;animation:chargeSpark 1.3s ease-in-out infinite}
+.charge-star:nth-child(1){top:0;left:5%}.charge-star:nth-child(2){top:4px;right:4%;animation-delay:.35s}.charge-star:nth-child(3){bottom:0;left:18%;animation-delay:.65s}
+@keyframes fillWarmth{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+@keyframes boltGlow{0%,40%{opacity:0}75%,100%{opacity:1}}
+@keyframes chargeSpark{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.station.station-arrive{animation:envelopeArrive .7s cubic-bezier(.2,.7,.25,1) both}
+
+
+/* 手機優先：直向單欄、舒適閱讀與觸控範圍 */
+.unseal,.result{scroll-margin-top:max(12px,env(safe-area-inset-top))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top)}
+body{overflow-wrap:anywhere}
+.shell{width:100%;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top);min-height:100dvh}
+button,.primary,.secondary,.close,.back-intro{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:wait;opacity:.75}
+.primary,.secondary{min-height:52px;line-height:1.5;padding:12px 14px;font-size:16px}
+.back-intro{min-height:44px;font-size:14px;padding:8px 12px}
+.intro-copy p,.prescription{font-size:16px;line-height:1.85}
+.intro-copy{padding:18px}
+.subtitle,.micro,.unseal p,.charge-screen p{font-size:15px}
+.reminder{font-size:15px}
+.range-label{font-size:15px}
+.range-label output{font-size:14px}
+input[type=range]{height:48px;margin:5px 0 0;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px}
+.ticks{font-size:11px}
+.micro{min-height:0;margin-top:14px}
+.close{width:44px;height:44px;flex:0 0 44px;font-size:22px}
+.overlay{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overscroll-behavior:contain}
+.dialog{max-height:calc(100dvh - 32px);overscroll-behavior:contain}
+#previewImage{max-height:56dvh;object-fit:contain}
+@media(max-width:480px){
+ .shell{border:0}
+ .garland{height:54px}
+ .intro-art{max-height:250px;margin:5px auto 10px}
+ .intro-copy{margin-top:16px}
+ .instrument{margin-top:18px;padding:17px 15px 15px}
+ .battery-wrap{padding:20px 5px 10px}
+ .battery{height:clamp(82px,25vw,112px)}
+ .result-card{padding:20px 17px}
+ .card-art{width:130px;height:98px}
+ .actions{gap:12px}
+ .envelope-scene{height:clamp(155px,52vw,205px);margin:23px auto 12px}
+ .charge-screen{margin-top:24px;padding:24px 14px}
+ .overlay{align-items:end;padding-bottom:0}
+ .dialog{width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:15px 16px max(16px,env(safe-area-inset-bottom));max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))}
+}
+@media(max-width:350px){
+ .shell{padding-left:max(13px,env(safe-area-inset-left));padding-right:max(13px,env(safe-area-inset-right))}
+ .intro-copy,.result-card{padding:15px 13px}
+ .instrument{padding:14px 12px}
+ .status{font-size:12px}
+ h1{font-size:26px}
+ .primary,.secondary{font-size:15px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .garland{height:34px}
+ .intro-art{max-height:145px}
+ #previewImage{max-height:45dvh}
+ .dialog{max-height:calc(100dvh - 16px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .spark,.flake,.charge-star{animation:none!important}
+}
+
+
+/* 充電站標題旁的流星 */
+.station header{position:relative;overflow:hidden}
+.station header::after{content:"";position:absolute;top:23%;left:100%;width:76px;height:2px;border-radius:100%;pointer-events:none;opacity:0;background:linear-gradient(90deg,#fff4c5,#f6d48a77 35%,transparent);box-shadow:-2px 0 7px #ffe2a4;transform:rotate(-18deg);animation:headerMeteor 13s linear 3s infinite}
+@keyframes headerMeteor{
+ 0%,79%,100%{opacity:0;transform:translate(0,0) rotate(-18deg)}
+ 80%{opacity:.9}
+ 87%{opacity:0;transform:translate(-500px,42px) rotate(-18deg)}
+ 88%,99%{opacity:0}
+}
+/* 封面插畫內飄雪 */
+.intro-illustration{position:relative;overflow:hidden}
+.intro-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snowflake{position:absolute;top:-18px;color:#eef7ed;opacity:0;text-shadow:0 0 5px #d5eadf88;animation:snowFall var(--duration) linear var(--delay) infinite}
+@keyframes snowFall{
+ 0%{transform:translate(0,-10px) rotate(0);opacity:0}
+ 10%{opacity:var(--snow-opacity)}
+ 85%{opacity:var(--snow-opacity)}
+ 100%{transform:translate(var(--sway),280px) rotate(150deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .station header::after{animation:none;display:none}
+ .snowflake{animation:none;display:none}
+}
+
+/* 由讀者點開摺好的賀卡 */
+.folded-stage{margin:24px 0 0;text-align:center;perspective:900px;scroll-margin-top:12px}
+.folded-stage h2{font-size:23px;margin:6px 0 12px}
+.folded-cover{position:relative;min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 24px 35px;border-radius:22px;border:1px solid #e4bd76;background:radial-gradient(ellipse at 50% 28%,#486447,#19372b 75%);box-shadow:0 9px 0 #152a20,0 14px 24px #07180f66;color:#ffe0a0;overflow:hidden}
+.folded-cover:before{content:"";position:absolute;inset:9px;border:1px solid #e3be755e;border-radius:15px;pointer-events:none}
+.folded-cover .cover-decoration{width:105px;height:88px}
+.corner-open{position:absolute;right:0;bottom:0;width:62px;height:62px;border:0;background:transparent;z-index:2;border-radius:12px}
+.corner-open:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49%,#d1a765 50%,#ffe2a6 72%,#bc8a48);clip-path:polygon(100% 0,100% 100%,0 100%);border-radius:0 0 20px 0}
+.corner-open:after{content:"↖";position:absolute;right:11px;bottom:8px;color:#593b22;font-size:20px;font-weight:800}
+.corner-open:focus-visible{outline-offset:-4px}
+.corner-hint{margin-top:18px;color:var(--gold);font-size:14px;line-height:1.7}
+.folded-stage.opening .folded-cover{animation:cardExit .4s ease both;pointer-events:none}
+
+
+.folded-cover .festive-cover-art{width:180px;height:112px;margin:0 0 8px;overflow:visible}
+.cover-lights circle{animation:treeLights 1.6s ease-in-out infinite;filter:drop-shadow(0 0 3px #ffdc8c)}
+.cover-lights circle:nth-child(3n+2){animation-delay:.45s}
+.cover-lights circle:nth-child(3n){animation-delay:.9s}
+@keyframes treeLights{0%,100%{opacity:.6}50%{opacity:1;filter:drop-shadow(0 0 6px #ffe39e)}}
+@media(prefers-reduced-motion:reduce){.cover-lights circle{animation:none}}
+
+
+.music-toggle{position:fixed;z-index:4;top:max(8px,env(safe-area-inset-top));right:max(10px,calc((100vw - 480px)/2 + 10px),env(safe-area-inset-right));min-height:44px;border:1px solid #a28b57;border-radius:24px;padding:7px 12px;background:#183329ed;color:#ffe0a0;font-size:12px;font-weight:700;box-shadow:0 3px 12px #06150f66}
+.music-toggle[aria-pressed="true"]{border-color:#e9bf75;background:#344c34}
+
+.intro-signature{color:#ffd18a;font-weight:800;text-shadow:0 0 12px #e9a95744}
+</style>
+<style>
+.gift-wrap{margin:16px 0 0;text-align:center;border:1px solid #a27d48;border-radius:20px;padding:14px;background:radial-gradient(ellipse at 50% 0%,#694335,#19372b 75%);color:var(--cream)}
+.gift-button{border:0;background:transparent;color:#ffe2a5;display:grid;justify-items:center;gap:5px;width:100%;font-weight:700}
+.gift-button svg{width:112px;height:104px;filter:drop-shadow(0 0 10px #efb75f66);animation:giftGlow 2.6s ease-in-out infinite}
+@keyframes giftGlow{50%{transform:translateY(-3px);filter:drop-shadow(0 0 16px #efb75f99)}}
+.gift-message{line-height:1.8;font-size:14px;color:#f5e5cd}
+.gift-message strong{display:block;color:#ffd58c;margin-bottom:5px}
+.gift-wrap{border:0;background:none;padding:0}
+.santa-scene{position:relative;height:210px;overflow:hidden;border:1px solid #846942;border-radius:16px;background:radial-gradient(ellipse at 70% 15%,#eac68155,transparent 30%),linear-gradient(#12253e,#324b52 75%,#a9c7bb 76%,#d2ded1);isolation:isolate}
+.scene-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.scene-snow i{position:absolute;top:-20px;color:#fff5e2;font-style:normal;opacity:0;animation:sceneSnowfall var(--fall) linear var(--delay) infinite}
+@keyframes sceneSnowfall{0%{transform:translate(0,-12px) rotate(0);opacity:0}10%{opacity:.8}85%{opacity:.7}100%{transform:translate(var(--drift),240px) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.scene-snow i{animation:none;display:none}}
+.santa-character{position:absolute;bottom:24px;left:50%;width:91px;height:110px;transform:translateX(-50%);opacity:0;z-index:2}
+.scene-flower{position:absolute;bottom:25px;left:50%;width:83px;height:77px;transform:translateX(-50%);opacity:0;z-index:1}
+.scene-flower svg{width:100%;height:100%}
+.santa-scene.play .santa-character{animation:santaVisit 3.5s ease-in-out both}
+.santa-scene.play .scene-flower{animation:flowerGift 3.5s ease both}
+@keyframes santaVisit{
+ 0%{opacity:0;transform:translateX(-230%)}
+ 8%{opacity:1} 40%,48%{opacity:1;transform:translateX(-65%)}
+ 90%{opacity:1}100%{opacity:0;transform:translateX(260%)}
+}
+@keyframes flowerGift{0%,40%{opacity:0;transform:translateX(-50%) scale(.7)}48%,100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ .santa-scene.play .santa-character{animation:none;opacity:0}
+ .santa-scene.play .scene-flower{animation:none;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.gift-button svg{animation:none}}
+</style>
+</head>
+<body>
+<button class="music-toggle" id="musicToggle" aria-pressed="false" aria-label="開啟聖誕背景音樂">♫ 開啟音樂</button>
+<main class="shell">
+<div class="sky" aria-hidden="true" id="sky">
+ <div class="christmas-decor">
+ <svg class="winter-scene" viewBox="0 0 480 130" preserveAspectRatio="xMidYMax slice">
+ <defs><g id="tree"><path d="M0 0 L-13 25 H-7 L-22 46 H-12 L-29 66 H29 L12 46 H22 L7 25 H13Z" fill="#397653" stroke="#80a876" stroke-width="1.5"/><path d="M-12 28 L0 24 10 28 M-20 49 L0 44 19 49" fill="none" stroke="#c4ddd0" stroke-width="3"/><g fill="#e7b76d"><circle cx="-7" cy="38" r="2.5"/><circle cx="8" cy="54" r="2.5"/><circle cx="-14" cy="59" r="2.5"/></g><path d="M0 -7 L3 -2 8 -1 3 2 4 7 0 4 -5 7 -3 2 -8 -1 -3 -2Z" fill="#f6d589"/></g></defs>
+ <path d="M0 108 Q75 94 140 113 T280 109 T480 102 V130 H0Z" fill="#779e8b" opacity=".5"/>
+ <use href="#tree" transform="translate(18 42) scale(.9)"/><use href="#tree" transform="translate(65 67) scale(.65)"/>
+ <use href="#tree" transform="translate(460 38) scale(1.1)"/><use href="#tree" transform="translate(408 71) scale(.65)"/>
+ </svg>
+ </div>
+</div>
+<svg class="garland" viewBox="0 0 440 68" aria-hidden="true">
+<defs>
+ <g id="fir"><path d="M0 0 Q18 8 40 2 L31 9 40 10 28 14 33 18 16 17 20 22 0 9Z" fill="#39744d"/><path d="M0 3 Q18 11 36 7" fill="none" stroke="#86ac68" stroke-width="1.5"/></g>
+ <filter id="lightGlow"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<path d="M-12 4 Q100 47 220 15 Q335 46 452 4" fill="none" stroke="#577e4c" stroke-width="7"/>
+<g>
+ <use href="#fir" transform="translate(-6 3) rotate(15)"/><use href="#fir" transform="translate(40 17) rotate(12)"/>
+ <use href="#fir" transform="translate(90 25) rotate(2)"/><use href="#fir" transform="translate(140 25) rotate(-9)"/>
+ <use href="#fir" transform="translate(190 17) rotate(-10)"/><use href="#fir" transform="translate(222 15) rotate(10)"/>
+ <use href="#fir" transform="translate(270 25) rotate(6)"/><use href="#fir" transform="translate(320 25) rotate(-6)"/>
+ <use href="#fir" transform="translate(370 15) rotate(-13)"/><use href="#fir" transform="translate(417 3) rotate(-20)"/>
+</g>
+<g stroke="#d5a45f" stroke-width="1.3">
+ <path d="M28 15v16 M77 25v19 M132 27v15 M185 21v17 M249 21v18 M304 28v17 M359 23v18 M412 12v20"/>
+</g>
+<g opacity=".55" filter="url(#lightGlow)" fill="#ffe398">
+ <circle cx="28" cy="34" r="7"/><circle cx="132" cy="45" r="7"/><circle cx="249" cy="42" r="7"/><circle cx="359" cy="44" r="7"/>
+</g>
+<g stroke="#e9c27e" stroke-width="1">
+ <circle cx="28" cy="34" r="5" fill="#ffd477"/><circle cx="77" cy="48" r="7" fill="#d8554b"/>
+ <circle cx="132" cy="45" r="5" fill="#ffe09a"/><circle cx="185" cy="43" r="7" fill="#69b593"/>
+ <circle cx="249" cy="42" r="5" fill="#ffdb85"/><circle cx="304" cy="49" r="7" fill="#db6158"/>
+ <circle cx="359" cy="44" r="5" fill="#ffdc85"/><circle cx="412" cy="36" r="7" fill="#70b999"/>
+</g>
+</svg>
+<section class="intro" id="intro" aria-label="年末小卡開場">
+<div class="brand">✦ 社工來去走走 ✦</div>
+<div class="intro-illustration"><svg class="intro-art" viewBox="0 -82 400 302" role="img" aria-label="聖誕老人駕雪橇與麋鹿飛過冬夜，下方有聖誕樹、雪人與禮物">
+<defs>
+ <radialGradient id="introGlow"><stop stop-color="#f7d087" stop-opacity=".42"/><stop offset="1" stop-color="#f7d087" stop-opacity="0"/></radialGradient>
+ <linearGradient id="treeFill" x2=".9" y2="1"><stop stop-color="#58996a"/><stop offset="1" stop-color="#205138"/></linearGradient>
+ <linearGradient id="batteryFill" x2="0" y2="1"><stop stop-color="#ffe5a5"/><stop offset="1" stop-color="#d6a04b"/></linearGradient>
+ <g id="flyingDeer">
+  <ellipse cx="0" cy="0" rx="16" ry="8" fill="#b47a4f" stroke="#e4b778" stroke-width="1"/>
+  <path d="M11-3l6-12 7 2 4 6-10 5 -5 8z" fill="#c28b5b" stroke="#e4b778" stroke-width="1"/>
+  <path d="M18-14l-4-6 -4-1 M15-19l2-7 M21-14l3-8 5-3 M24-20l-2-6" fill="none" stroke="#dbb379" stroke-width="2" stroke-linecap="round"/>
+  <path d="M-11 4l-6 12 -7 1 M-4 6l1 12 -6 3 M8 5l8 10 6 1 M12 3l10 5 6-1" fill="none" stroke="#b47a4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-15-2l-6-5" stroke="#d3a778" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="22" cy="-10" r="1.6" fill="#26352b"/><circle cx="28" cy="-7" r="2.3" fill="#db6556"/>
+  <path d="M10-5l6 3" stroke="#c85748" stroke-width="4"/>
+ </g>
+</defs>
+<!-- 冬夜中的聖誕雪橇 -->
+<g aria-hidden="true">
+ <circle cx="357" cy="-52" r="17" fill="#f6d893" opacity=".9"/>
+ <circle cx="365" cy="-59" r="15" fill="#284739"/>
+ <g fill="#ffe0a1">
+  <path d="M32-66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  <path d="M142-72l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  <circle cx="83" cy="-72" r="2"/><circle cx="202" cy="-62" r="2"/><circle cx="289" cy="-69" r="2"/>
+ </g>
+ <g fill="none" stroke="#efc477" stroke-linecap="round" opacity=".65">
+  <path d="M5-32 Q30-47 48-40 M13-20 Q29-29 42-27" stroke-width="2"/>
+  <path d="M91-34 Q135-17 165-40 M94-33 Q175-11 246-42" stroke-width="1.4"/>
+ </g>
+ <g transform="translate(68 -35)">
+  <path d="M-24 0q-2 18 23 19h24q14 0 14-15 -3-8-8-3 -3 3 1 6 -4 4-10 4h-31z" fill="#c75445" stroke="#f0c275" stroke-width="2"/>
+  <path d="M-22 23h49q10 0 14-9 M-13 17v6 M16 17v6" fill="none" stroke="#f0c275" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M-14-1q-1-15 14-16 14 1 19 19l-8 5-25-3z" fill="#ce5848"/>
+  <circle cx="0" cy="-20" r="10" fill="#e6b38d"/>
+  <path d="M-9-18q1 17 10 16 9-2 9-16 -9 7-19 0z" fill="#f8f0dc"/>
+  <path d="M-11-25q5-16 17-12 9 3 13 10 -8-5-13-3l-17 6z" fill="#c65545"/>
+  <path d="M-11-25q11-7 22 0" stroke="#f4e8cc" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="19" cy="-27" r="4" fill="#f4e8cc"/>
+  <circle cx="5" cy="-20" r="1.5" fill="#33443a"/>
+  <path d="M9-8l13 7" stroke="#d7614b" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="23" cy="-1" r="4" fill="#f4e8cc"/>
+ </g>
+ <use href="#flyingDeer" transform="translate(171 -42) scale(.85)"/>
+ <use href="#flyingDeer" transform="translate(250 -42) scale(.95)"/>
+</g>
+<ellipse cx="200" cy="120" rx="184" ry="100" fill="url(#introGlow)"/>
+<g fill="#d5e9dd" opacity=".75">
+ <circle cx="20" cy="42" r="2"/><circle cx="61" cy="18" r="2"/><circle cx="103" cy="60" r="2"/>
+ <circle cx="280" cy="23" r="2"/><circle cx="352" cy="55" r="2"/><circle cx="380" cy="28" r="2"/>
+ <circle cx="334" cy="108" r="2"/><circle cx="40" cy="110" r="2"/><circle cx="308" cy="53" r="2"/>
+</g>
+<g fill="#f5cc7a">
+ <path d="M38 59l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+ <path d="M345 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+ <path d="M288 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+</g>
+<path d="M6 185 Q80 169 148 187 T290 182 T394 185 L394 207 Q200 224 6 207Z" fill="#a7cbbb" opacity=".55"/>
+<path d="M121 166h15v28h-15z" fill="#966c42"/>
+<path d="M128 34 L102 75 H113 L87 111 H102 L73 154 H93 L66 180 Q128 194 190 180 L165 154 H183 L153 111 H168 L142 75 H153Z" fill="url(#treeFill)" stroke="#85aa75" stroke-width="1.5"/>
+<g fill="none" stroke="#e2bb70" stroke-width="3" stroke-linecap="round">
+ <path d="M109 70 Q128 82 147 74 M97 105 Q125 124 160 109 M82 143 Q120 165 175 151"/>
+</g>
+<g fill="#f2cc80"><circle cx="114" cy="81" r="4"/><circle cx="142" cy="96" r="4"/><circle cx="105" cy="123" r="4"/><circle cx="151" cy="138" r="4"/><circle cx="96" cy="166" r="4"/></g>
+<g fill="#dc6d59"><circle cx="132" cy="70" r="4"/><circle cx="123" cy="112" r="5"/><circle cx="92" cy="145" r="5"/><circle cx="161" cy="165" r="5"/></g>
+<path d="M128 19l4 9 10 1-8 7 2 10-8-5-9 5 2-10-7-7 10-1z" fill="#ffe19b"/>
+<!-- 戴毛帽與圍巾的小雪人 -->
+<g transform="translate(260 0)">
+ <g stroke="#bc905f" stroke-width="4" stroke-linecap="round" fill="none">
+  <path d="M-24 142l-28-19 -9-13 M-52 123l-14-3 M25 142l27-20 9-14 M52 122l15-3"/>
+ </g>
+ <ellipse cx="0" cy="190" rx="39" ry="7" fill="#183a30" opacity=".45"/>
+ <circle cx="0" cy="153" r="35" fill="#d9e9df" stroke="#9ebfb1" stroke-width="2"/>
+ <ellipse cx="-9" cy="145" rx="22" ry="23" fill="#f3f5e7" opacity=".8"/>
+ <circle cx="0" cy="106" r="26" fill="#f4f3e4" stroke="#b6cfc2" stroke-width="2"/>
+ <g fill="#284139"><circle cx="-9" cy="101" r="2.7"/><circle cx="9" cy="101" r="2.7"/>
+ <circle cx="0" cy="142" r="3.3"/><circle cx="0" cy="154" r="3.3"/><circle cx="0" cy="166" r="3.3"/></g>
+ <g fill="#e89b91" opacity=".8"><ellipse cx="-17" cy="111" rx="5" ry="3"/><ellipse cx="17" cy="111" rx="5" ry="3"/></g>
+ <path d="M0 105l16 4 -16 4Z" fill="#e99a4c"/>
+ <path d="M-7 115q7 6 14 0" fill="none" stroke="#345148" stroke-width="2" stroke-linecap="round"/>
+ <path d="M-24 124q24 9 48 0l2 10q-26 9-52 0z" fill="#c85849" stroke="#e48365" stroke-width="1.5"/>
+ <path d="M13 131l12 1 -2 21 -12-3z" fill="#d66651"/>
+ <path d="M12 145l12 2" stroke="#f0c57a" stroke-width="3"/>
+ <path d="M-23 89q0-25 23-26t24 26z" fill="#c65748" stroke="#e78b70" stroke-width="2"/>
+ <rect x="-27" y="84" width="54" height="10" rx="5" fill="#f3e6cd"/>
+ <circle cx="8" cy="62" r="7" fill="#f3e6cd"/>
+</g>
+<g transform="translate(174 175) rotate(5)">
+ <rect width="37" height="27" rx="3" fill="#c45d4f"/><path d="M16 0h6v27h-6z" fill="#f4ce83"/>
+ <path d="M18 0 Q3 -12 5 -3 Q8 3 18 0 Q32 -12 32 -3 Q30 3 18 0" fill="none" stroke="#f4ce83" stroke-width="2"/>
+</g>
+</svg><div class="intro-snow" aria-hidden="true"><span class="snowflake" style="left:10%;font-size:8px;--duration:4.50s;--delay:-0.00s;--sway:-14px;--snow-opacity:0.35">❄</span><span class="snowflake" style="left:47%;font-size:11px;--duration:5.15s;--delay:-0.43s;--sway:-7px;--snow-opacity:0.48">❅</span><span class="snowflake" style="left:84%;font-size:14px;--duration:5.80s;--delay:-0.86s;--sway:0px;--snow-opacity:0.61">·</span><span class="snowflake" style="left:23%;font-size:17px;--duration:6.45s;--delay:-1.29s;--sway:7px;--snow-opacity:0.74">✧</span><span class="snowflake" style="left:60%;font-size:8px;--duration:7.10s;--delay:-1.72s;--sway:14px;--snow-opacity:0.35">❄</span><span class="snowflake" style="left:97%;font-size:11px;--duration:4.50s;--delay:-2.15s;--sway:-14px;--snow-opacity:0.48">❅</span><span class="snowflake" style="left:36%;font-size:14px;--duration:5.15s;--delay:-2.58s;--sway:-7px;--snow-opacity:0.61">·</span><span class="snowflake" style="left:73%;font-size:17px;--duration:5.80s;--delay:-3.01s;--sway:0px;--snow-opacity:0.74">✧</span><span class="snowflake" style="left:12%;font-size:8px;--duration:6.45s;--delay:-3.44s;--sway:7px;--snow-opacity:0.35">❄</span><span class="snowflake" style="left:49%;font-size:11px;--duration:7.10s;--delay:-3.87s;--sway:14px;--snow-opacity:0.48">❅</span><span class="snowflake" style="left:86%;font-size:14px;--duration:4.50s;--delay:-4.30s;--sway:-14px;--snow-opacity:0.61">·</span><span class="snowflake" style="left:25%;font-size:17px;--duration:5.15s;--delay:-4.73s;--sway:-7px;--snow-opacity:0.74">✧</span><span class="snowflake" style="left:62%;font-size:8px;--duration:5.80s;--delay:-5.16s;--sway:0px;--snow-opacity:0.35">❄</span><span class="snowflake" style="left:1%;font-size:11px;--duration:6.45s;--delay:-5.59s;--sway:7px;--snow-opacity:0.48">❅</span><span class="snowflake" style="left:38%;font-size:14px;--duration:7.10s;--delay:-6.02s;--sway:14px;--snow-opacity:0.61">·</span><span class="snowflake" style="left:75%;font-size:17px;--duration:4.50s;--delay:-6.45s;--sway:-14px;--snow-opacity:0.74">✧</span><span class="snowflake" style="left:14%;font-size:8px;--duration:5.15s;--delay:-6.88s;--sway:-7px;--snow-opacity:0.35">❄</span><span class="snowflake" style="left:51%;font-size:11px;--duration:5.80s;--delay:-0.31s;--sway:0px;--snow-opacity:0.48">❅</span><span class="snowflake" style="left:88%;font-size:14px;--duration:6.45s;--delay:-0.74s;--sway:7px;--snow-opacity:0.61">·</span><span class="snowflake" style="left:27%;font-size:17px;--duration:7.10s;--delay:-1.17s;--sway:14px;--snow-opacity:0.74">✧</span><span class="snowflake" style="left:64%;font-size:8px;--duration:4.50s;--delay:-1.60s;--sway:-14px;--snow-opacity:0.35">❄</span><span class="snowflake" style="left:3%;font-size:11px;--duration:5.15s;--delay:-2.03s;--sway:-7px;--snow-opacity:0.48">❅</span></div></div>
+<h1 id="introTitle" tabindex="-1">線上取暖充電站</h1>
+<p class="subtitle">✦ 聖誕年末限定 ✦</p>
+<div class="intro-copy">
+ <p>嗨，我是<span class="intro-signature">社工來去走走</span>！</p>
+ <p>感謝大家這一年的陪伴，我超老派，好愛寫卡片，原本想辦個限定人數的社工交換卡片活動，結果太懶了，就做了你們現在看到的這個畫面。</p>
+ <p>這不是什麼線上社工遊戲，這是我寫的<span class="intro-count" id="cardCount">76 張</span>年末小卡，希望在這個年末，寫給每一個在線上陪我一起發文、留言、私訊聊天講五四三的你。衷心感謝大家的陪伴，祝福大家聖誕快樂，最重要還有保持健康、平安，我愛大家。</p>
+</div>
+<button class="primary" id="enterStation">🔋 進入線上取暖充電站</button>
+</section>
+<section class="charge-screen" id="chargeScreen" hidden aria-label="聖誕暖光充電中" aria-live="polite">
+<div class="brand">✦ 聖誕暖光補給 ✦</div>
+<div class="charge-visual" aria-hidden="true">
+ <span class="charge-star">✦</span><span class="charge-star">✧</span><span class="charge-star">✦</span>
+ <div class="charge-battery"><div class="charge-fill"></div><div class="charge-bolt">ϟ</div></div>
+</div>
+<h2 id="chargeTitle" tabindex="-1">正在補充聖誕暖光</h2>
+<p>先深呼吸，讓這一年的辛苦慢慢放下。</p>
+</section>
+<div class="station" id="station" hidden>
+<header>
+<div class="brand" id="stationBrand">✦ 社工來去走走 ✦</div>
+<h1 id="stationTitle" tabindex="-1">線上取暖充電站</h1>
+<p class="subtitle" id="stationSubtitle">幫自己自評現在還有幾 % 電</p>
+</header>
+<section id="measure">
+<div class="instrument">
+<div class="eyebrow"><span>✧ 電量測量</span><span>年末限定</span></div>
+<div class="battery-wrap" aria-hidden="true"><div class="battery"><div class="liquid"></div><div class="percent" id="percent">45<small>%</small></div></div></div>
+<div class="status" id="status">【省電模式｜勉強運作中】</div>
+<div class="range-label"><label for="level">調整目前電量</label><output for="level" id="reading">45%</output></div>
+<input type="range" min="0" max="100" step="5" value="45" id="level" aria-describedby="micro" style="--pct:45%">
+<div class="ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+<p id="micro" class="micro" aria-live="polite"></p>
+</div>
+<button class="primary" id="draw">🔋 領取屬於你的年末小卡</button>
+</section>
+<section class="unseal" id="unseal" hidden aria-label="拆開年末小卡">
+<div class="badge" id="envelopeBadge"></div>
+<h2 id="envelopeTitle" tabindex="-1">有一封小卡給你</h2>
+<p id="envelopeHint">已經從76張小卡之中，挑出了一張想送你的卡片，來拆信吧</p>
+<div class="envelope-scene" id="envelopeScene" aria-hidden="true">
+ <div class="envelope">
+  <div class="env-back"></div><div class="env-letter"><span>✦</span>社工來去走走</div>
+  <div class="env-flap"></div><div class="env-pocket"></div><div class="env-seal">✧</div>
+ </div>
+</div>
+<button class="primary" id="openCard">💌 打開我的年末小卡</button>
+</section>
+<section class="folded-stage" id="foldedStage" hidden aria-label="點按角落打開賀卡">
+<h2 id="foldedTitle" tabindex="-1">你的年末小卡</h2>
+<div class="folded-cover">
+<svg class="cover-decoration festive-cover-art" viewBox="0 0 180 112" aria-hidden="true">
+ <defs><radialGradient id="coverGlow"><stop stop-color="#f5cf80" stop-opacity=".35"/><stop offset="1" stop-color="#f5cf80" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="89" cy="57" rx="85" ry="53" fill="url(#coverGlow)"/>
+ <path d="M7 99q37-10 76-2t89 1v8H7Z" fill="#bcd7c9" opacity=".75"/>
+ <path d="M70 85h13v16H70Z" fill="#9b7048"/>
+ <path d="M77 12L56 42h10L42 66h13L33 93q43 11 87 0L99 66h12L89 42h10Z" fill="#4f8a61" stroke="#a9c294" stroke-width="1.5"/>
+ <path d="M60 39q18 11 36 2 M49 64q31 14 58 1 M39 86q37 14 74 1" fill="none" stroke="#e6bd70" stroke-width="2.5"/>
+ <path d="M77 2l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#ffe29c"/>
+ <g class="cover-lights">
+  <circle cx="67" cy="39" r="3" fill="#ffdd85"/><circle cx="87" cy="43" r="3" fill="#f3826b"/>
+  <circle cx="55" cy="62" r="3.5" fill="#f58b70"/><circle cx="75" cy="68" r="3" fill="#ffe19a"/>
+  <circle cx="98" cy="64" r="3.5" fill="#9fdfad"/><circle cx="49" cy="87" r="3" fill="#ffe19a"/>
+  <circle cx="68" cy="90" r="3" fill="#fa8b72"/><circle cx="92" cy="89" r="3.5" fill="#ffe19a"/>
+  <circle cx="107" cy="87" r="3" fill="#9fdfad"/>
+ </g>
+ <g transform="translate(141 0)">
+  <circle cx="0" cy="85" r="15" fill="#e4eee4" stroke="#a8c8b8" stroke-width="1.5"/>
+  <circle cx="0" cy="65" r="11" fill="#f5f1df" stroke="#a8c8b8" stroke-width="1.5"/>
+  <path d="M-11 57q2-13 12-13t11 13Z" fill="#c55b4c"/><rect x="-13" y="55" width="26" height="5" rx="2" fill="#f1dfbd"/>
+  <circle cx="-4" cy="64" r="1.4" fill="#374d42"/><circle cx="4" cy="64" r="1.4" fill="#374d42"/>
+  <path d="M0 67l7 2-7 2Z" fill="#e99a4c"/><path d="M-9 75q9 4 18 0v5q-9 4-18 0Z M5 78l5 1-1 10-5-1Z" fill="#c65c4d"/>
+  <circle cx="0" cy="86" r="2" fill="#456052"/>
+ </g>
+ <g transform="translate(13 84)"><rect width="25" height="17" rx="2" fill="#c45d4d" stroke="#edc47e"/><path d="M10 0h5v17h-5Z" fill="#f2c77f"/><path d="M12 0q-12-12-10-3 2 5 10 3 11-12 12-3-1 4-12 3" fill="none" stroke="#f2c77f" stroke-width="2"/></g>
+ <g fill="#f5d78e"><path d="M19 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M123 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M162 41l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/></g>
+</svg>
+<div class="cover-label">給你的年末小卡</div>
+<div class="cover-sub">給陪伴別人的你，也留一點電給自己</div>
+<button class="corner-open" id="cornerOpen" aria-label="點按右下角，展開年末小卡"></button>
+</div>
+<p class="corner-hint">點一下右下角，親手打開卡片 ✦</p>
+</section>
+<section class="result" id="result" hidden aria-label="年末小卡">
+<div class="result-card" id="resultCard">
+
+<div class="card-upper"><div class="card-top">
+<div class="card-cover" aria-hidden="true">
+ <svg class="cover-decoration" viewBox="0 0 120 100">
+  <path d="M15 86q44 10 90 0" fill="none" stroke="#e9c47c" stroke-width="2"/>
+  <path d="M60 12L41 40h9L29 66h12L20 86q40 9 80 0L79 66h12L70 40h9Z" fill="#6c9b6e" stroke="#d1c389" stroke-width="1.5"/>
+  <path d="M44 43q17 10 32 3 M35 66q24 12 50 1" fill="none" stroke="#f5d18b" stroke-width="2.5"/>
+  <path d="M60 2l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#ffe1a0"/>
+  <g fill="#d47760"><circle cx="50" cy="55" r="3"/><circle cx="70" cy="71" r="4"/><circle cx="40" cy="79" r="3"/></g>
+ </svg>
+ <div class="cover-label">給你的年末小卡</div>
+ <div class="cover-sub">給陪伴別人的你，也留一點電給自己</div>
+</div>
+<div class="badge" id="badge"></div>
+<div class="level-caption" id="levelCaption"></div>
+<svg class="card-art" id="cardArt" viewBox="0 0 160 120" aria-hidden="true"></svg>
+<div class="card-kicker" id="kicker">✦ 給45%電量的你</div>
+</div></div>
+<div class="fold-page">
+<div class="fold-content">
+<h2 id="cardTitle" tabindex="-1"></h2>
+<p class="prescription" id="bodyText"></p>
+<div class="reminder"><strong>界線小提醒</strong><p id="reminder"></p></div>
+<div class="watermark">@社工來去走走</div>
+</div></div>
+</div>
+<aside class="gift-wrap" id="giftWrap" hidden>
+<button class="secondary" id="giftButton" aria-haspopup="dialog">✦ 卡片後面好像有人藏了一份禮物…</button>
+</aside>
+<div class="actions">
+<button class="primary" id="export">📸 先把年末小卡儲存成圖片留在手機</button>
+<button class="secondary" id="again">🔄 同電量再抽一張</button>
+<button class="secondary" id="reset">🎚️ 重新調整電量</button>
+</div>
+</section>
+<button class="back-intro" id="backIntro">← 回到開場</button>
+<footer class="foot" id="stationFoot">✦ 給陪伴別人的你，也留一點電給自己 ✦</footer>
+</div>
+</main>
+<div class="overlay" id="preview" hidden>
+<section class="dialog" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+<div class="dialog-head"><span id="previewTitle">限動圖卡預覽</span><button class="close" id="close" aria-label="關閉預覽">×</button></div>
+<img id="previewImage" alt="年末小卡限動圖卡">
+<a class="primary" id="download" download="社工年末暖心小卡.png">下載 PNG 圖卡</a>
+<p class="hint">若手機無法直接下載，可長按圖片儲存。</p>
+</section>
+</div>
+<div class="overlay" id="giftOverlay" hidden>
+<section class="dialog gift-dialog" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+<div class="dialog-head"><span id="giftTitle" tabindex="-1">✦ 聖誕驚喜 ✦</span><button class="close" id="giftClose" aria-label="關閉驚喜">×</button></div>
+<div class="santa-scene" id="santaScene" aria-hidden="true">
+<div class="scene-snow"><i style="left:0%;--fall:3.0s;--delay:-0.0s;--drift:-22px;font-size:8px">❄</i><i style="left:37%;--fall:3.7s;--delay:-1.3s;--drift:-11px;font-size:11px">❅</i><i style="left:74%;--fall:4.4s;--delay:-2.6s;--drift:0px;font-size:14px">✧</i><i style="left:11%;--fall:5.1s;--delay:-3.9s;--drift:11px;font-size:17px">❄</i><i style="left:48%;--fall:5.8s;--delay:-0.5s;--drift:22px;font-size:8px">❅</i><i style="left:85%;--fall:3.0s;--delay:-1.8s;--drift:-22px;font-size:11px">✧</i><i style="left:22%;--fall:3.7s;--delay:-3.1s;--drift:-11px;font-size:14px">❄</i><i style="left:59%;--fall:4.4s;--delay:-4.4s;--drift:0px;font-size:17px">❅</i><i style="left:96%;--fall:5.1s;--delay:-1.0s;--drift:11px;font-size:8px">✧</i><i style="left:33%;--fall:5.8s;--delay:-2.3s;--drift:22px;font-size:11px">❄</i><i style="left:70%;--fall:3.0s;--delay:-3.6s;--drift:-22px;font-size:14px">❅</i><i style="left:7%;--fall:3.7s;--delay:-0.2s;--drift:-11px;font-size:17px">✧</i><i style="left:44%;--fall:4.4s;--delay:-1.5s;--drift:0px;font-size:8px">❄</i><i style="left:81%;--fall:5.1s;--delay:-2.8s;--drift:11px;font-size:11px">❅</i><i style="left:18%;--fall:5.8s;--delay:-4.1s;--drift:22px;font-size:14px">✧</i><i style="left:55%;--fall:3.0s;--delay:-0.7s;--drift:-22px;font-size:17px">❄</i><i style="left:92%;--fall:3.7s;--delay:-2.0s;--drift:-11px;font-size:8px">❅</i><i style="left:29%;--fall:4.4s;--delay:-3.3s;--drift:0px;font-size:11px">✧</i><i style="left:66%;--fall:5.1s;--delay:-4.6s;--drift:11px;font-size:14px">❄</i><i style="left:3%;--fall:5.8s;--delay:-1.2s;--drift:22px;font-size:17px">❅</i><i style="left:40%;--fall:3.0s;--delay:-2.5s;--drift:-22px;font-size:8px">✧</i><i style="left:77%;--fall:3.7s;--delay:-3.8s;--drift:-11px;font-size:11px">❄</i><i style="left:14%;--fall:4.4s;--delay:-0.4s;--drift:0px;font-size:14px">❅</i><i style="left:51%;--fall:5.1s;--delay:-1.7s;--drift:11px;font-size:17px">✧</i></div>
+<svg class="santa-character" viewBox="0 0 110 126">
+<ellipse cx="54" cy="119" rx="34" ry="5" fill="#071c19" opacity=".45"/>
+<g class="santa-legs" fill="#293139" stroke="#131d25" stroke-width="2"><path d="M33 92l-4 20q-11 0-11 6h25l5-25Z"/><path d="M62 94l6 21q-2 3 4 4h22q0-7-15-8l-4-23Z"/></g>
+<path d="M29 49Q18 60 15 82l12 4 12-28M76 50q15 8 22 24l-10 7-16-22" fill="#bc343b" stroke="#792330" stroke-width="2"/>
+<path d="M16 78q-9 4-5 13 7 5 17-5l-3-8M91 72q11 0 14 8-1 9-13 8l-6-9" fill="#f5e8d3"/>
+<path d="M32 48Q21 65 23 94q30 14 61 0-1-27-12-46Z" fill="#d23e42" stroke="#84262d" stroke-width="2"/>
+<path d="M24 88q30 12 59 0l1 8q-30 13-61 0Z" fill="#f6e8d1"/>
+<path d="M24 77q29 10 58 0l1 8q-30 10-59 0Z" fill="#49302a"/><rect x="48" y="80" width="13" height="10" rx="2" fill="#edc270"/>
+<circle cx="54" cy="35" r="22" fill="#f2b891"/>
+<path d="M32 37q-3 12 5 17 0 10 10 12 7 9 15 0 11-1 14-12 7-8 1-18-7 12-22 10-15 1-23-9Z" fill="#fff2df" stroke="#e5cfb8"/>
+<path d="M45 42q8-6 11 0 6-5 13 0-8 9-14 4-7 4-10-4" fill="#fff4e5"/>
+<circle cx="45" cy="33" r="2" fill="#442e29"/><circle cx="64" cy="33" r="2" fill="#442e29"/><ellipse cx="55" cy="39" rx="5" ry="3.5" fill="#e68f77"/>
+<path d="M29 22Q34 4 57 5q22 1 28 19l-10-1Q63 12 43 23Z" fill="#c9363c" stroke="#852630" stroke-width="2"/>
+<rect x="29" y="20" width="47" height="9" rx="5" fill="#fff0d9"/><circle cx="84" cy="24" r="6" fill="#fff0d9"/>
+</svg>
+<div class="scene-flower" id="sceneFlower"><svg viewBox="0 0 120 112" aria-hidden="true">
+<defs>
+ <linearGradient id="bractRed" x2=".8" y2="1"><stop stop-color="#fa6559"/><stop offset=".55" stop-color="#bd293a"/><stop offset="1" stop-color="#791f31"/></linearGradient>
+ <linearGradient id="leafGreen" x2=".8" y2="1"><stop stop-color="#87ae67"/><stop offset="1" stop-color="#285c42"/></linearGradient>
+ <linearGradient id="potClay" x2="1" y2=".3"><stop stop-color="#af5941"/><stop offset=".45" stop-color="#e38e64"/><stop offset="1" stop-color="#914637"/></linearGradient>
+ <g id="bract">
+  <path d="M0 0 C-13 -8 -13 -20 0 -34 C1 -27 13 -17 9 -9 Q6 -3 0 0Z" fill="url(#bractRed)" stroke="#e65453" stroke-width=".7"/>
+  <path d="M0 -1 Q-1 -17 0 -31 M-1 -10 L-8 -17 M0 -15 L6 -22 M0 -20 L-5 -25" fill="none" stroke="#ff9980" stroke-width=".65" opacity=".75"/>
+ </g>
+ <g id="bloom">
+  <use href="#bract" transform="rotate(-18) scale(.92)"/><use href="#bract" transform="rotate(49) scale(.93)"/>
+  <use href="#bract" transform="rotate(108) scale(.82)"/><use href="#bract" transform="rotate(167) scale(.74)"/>
+  <use href="#bract" transform="rotate(222) scale(.9)"/><use href="#bract" transform="rotate(280) scale(.95)"/>
+  <g fill="#f3cf63" stroke="#997c32" stroke-width=".55"><circle cx="-3" cy="-2" r="2.5"/><circle cx="3" cy="-3" r="2.3"/><circle cx="1" cy="3" r="2.5"/><circle cx="6" cy="2" r="1.8"/><circle cx="-5" cy="4" r="1.7"/></g>
+ </g>
+</defs>
+<g fill="none" stroke="#63814b" stroke-width="2.5" stroke-linecap="round">
+<path d="M60 88 Q57 49 49 24 M60 86 Q70 51 84 32 M58 84 Q41 57 27 43 M61 85 Q73 64 94 57 M57 84 Q43 66 39 61"/>
+</g>
+<g fill="url(#leafGreen)" stroke="#7ca469" stroke-width=".8">
+ <path d="M55 71 Q38 73 20 55 L29 55 23 49 Q44 47 55 71Z"/>
+ <path d="M64 75 Q71 58 100 59 L92 65 100 66 Q83 82 64 75Z"/>
+ <path d="M57 81 Q39 84 29 72 L35 71 30 66 Q48 64 57 81Z"/>
+ <path d="M65 83 Q79 72 92 76 L87 79 93 80 Q81 90 65 83Z"/>
+</g>
+<g fill="none" stroke="#b3c688" stroke-width=".8" opacity=".8"><path d="M54 70 Q40 58 25 53 M66 74 Q82 65 96 63 M55 80 Q44 73 34 70 M66 82 L88 78"/></g>
+<use href="#bloom" transform="translate(27 43) rotate(-20) scale(.55)"/>
+<use href="#bloom" transform="translate(49 24) rotate(-8) scale(.7)"/>
+<use href="#bloom" transform="translate(84 32) rotate(18) scale(.62)"/>
+<use href="#bloom" transform="translate(94 57) rotate(30) scale(.46)"/>
+<use href="#bloom" transform="translate(39 61) rotate(-28) scale(.48)"/>
+<path d="M43 85 L49 104 Q60 110 71 104 L77 85Z" fill="url(#potClay)" stroke="#a35b43"/>
+<path d="M41 82 Q60 87 79 82 L78 89 Q60 94 42 89Z" fill="url(#potClay)" stroke="#edaa79" stroke-width="1"/>
+<path d="M49 96 Q60 100 72 96" fill="none" stroke="#f1b183" opacity=".7"/>
+</svg></div>
+</div>
+<div id="giftMessage" class="gift-message" hidden><strong>送你一盆聖誕紅</strong><p id="giftTyped">很多人以為聖誕紅是過完節就該丟掉的一次性花朵，其實它是多年生灌木。過了熱鬧的節期，它會經歷修剪、在平凡的綠葉期默默扎根，甚至要走過一段完全不見光的長夜，才能在冬天再次轉紅。社工不該是被消耗完就丟的免洗人力——我們值得一個能好好扎根、安穩過冬的環境，祝福下一個冬天大家都可以持續綻放！</p></div>
+<p class="hint" id="giftNarration" aria-live="polite">好像有人正悄悄走過來…</p>
+</section>
+</div>
+<div class="loading" id="loading" hidden aria-live="polite"><div><div class="loader"><i></i></div>正在挑選你的年末小卡…</div></div>
+<canvas id="canvas" width="1080" height="1920" hidden></canvas>
+<script>
+/* CARD_POOL：每個滑桿刻度有專屬卡，共 76 張。
+   level 對應電量；每張卡的 id 必須唯一。title 是標題，body 是暖心文字，
+   tip 是界線提醒。設定 festive: true 可顯示金色節慶彩蛋樣式。
+   重抽時會排除上一張；15% 有 4 張、20% 有 3 張、25% 至 30% 各 2 張、35% 至 40% 各 3 張、50% 有 4 張、55% 有 3 張、60% 有 4 張、70% 有 4 張、75% 至 80% 各 3 張、90% 有 3 張、95% 有 2 張、100% 有 3 張，其餘刻度各 5 張。 */
+const LEVEL_LABELS = {"0":"今天先被照顧","5":"慢慢喘口氣","10":"允許自己休息","15":"看見自己的努力","20":"替自己減輕負擔","25":"守住自己的界線","30":"減少匆忙","35":"不必獨自撐住","40":"補回一點溫暖","45":"維持舒服的節奏","50":"半格也值得肯定","55":"找回自己的步調","60":"穩穩續航","65":"安心前行","70":"肯定合作的力量","75":"有餘裕，也有界線","80":"看見自己的專業","85":"享受今天的順暢","90":"有力量，也記得照顧自己","95":"肯定滿滿的能量","100":"滿電也值得好好享受"};
+const CARD_POOL = [
+ {level:0,cards:[
+  {"id":"p0-1","title":"#今天先抱抱","body":"如果今天連開口講話、回個「好」都覺得耗盡力氣，你真的已經撐很久了。現在不用急著當那個情緒穩定的大人，先讓自己徹底關機放空，什麼都不用向誰證明！","tip":"設定好公事機或群組的離線狀態，只留單位正式緊急窗口，今晚請徹底失聯。"},
+  {"id":"p0-2","title":"#電量歸零也可以","body":"整年都在幫別人找資源、接住別人的崩潰，現在終於輪到你被好好照顧了。電量歸零就歸零吧，沒有力氣的今天，還有休假就勇敢請下去！沒有休假就來杯有糖手搖！","tip":"打開行事曆，這週直接框出一段「誰都別想約我」的純廢時段。"},
+  {"id":"p0-3","title":"#不用硬撐的小毯","body":"有些日子就是特別重，重到連呼吸都覺得卡卡的。你感覺到累，不是因為你不夠專業，而是身體在幫你拉警報，提醒你該把肩上的背包丟到旁邊、先去吃頓好料的了！","tip":"在打開下一份待辦或紀錄之前，先去買點熱熱的東西吃飽再說。"},
+  {"id":"p0-4","title":"#有人接住你","body":"社工不是超人，你不必把所有無解的難題都往自己身上攬。當案家和系統都把壓力倒過來時，趕快找懂你的夥伴大吐苦水吧，有人一起罵一罵、分擔一點重量，說不定突然就有解方了！","tip":"挑出一件最讓你窒息的急件，現在就找督導或隔壁同事一起討論求救。"},
+  {"id":"p0-5","title":"#聖誕留燈","body":"年末的冷風裡，這盞燈是特地為你留的。今年能一路走到這裡就已經超強了，今晚別再去想還沒結案的清單，趕快去吃頓熱騰騰的晚餐、洗個熱水澡，好好睡一覺吧！","tip":"今晚把工作群組靜音到底，睡前至少兩小時不要再滑任何跟案子有關的訊息。","festive":true},
+ ]},
+ {level:5,cards:[
+  {"id":"p5-1","title":"#先坐一下吧","body":"如果今天走得很慢、甚至覺得自己在原地踏步，真的沒關係！你已經在實務現場走了好長一段路，遇到紅燈或卡關時，你有絕對的權力理、直、氣、壯、地找個地方坐下來，喘口氣吧！","tip":"找個不會被打擾的角落（車上、茶水間或超商座位都可以），安靜放空五分鐘。"},
+  {"id":"p5-2","title":"#慢慢呼吸卡","body":"一整天都在消化別人的焦慮、憤怒與無奈，再強的心臟也會過載。把別人的情緒通通還給別人，趁現在替自己做幾次深呼吸，把空間跟時間重新留回給自己！","tip":"真正十萬火急的事交給值班或督導確認，剩下的就讓它留在辦公室過夜。"},
+  {"id":"p5-3","title":"#辛苦被看見","body":"那些打不完的聯繫電話、等不到的窗口回覆，還有寫進紀錄裡卻沒人細看的隱形勞動，其實都默默燒掉了你好多血條。現實裡沒有人為你辛苦給掌聲，我在此線上給你最大的掌聲（聽到了嗎～～～）","tip":"下一趟外出訪視前，刻意在車上或路邊多留五分鐘發呆，別把行程排太死。"},
+  {"id":"p5-4","title":"#今天到這裡","body":"紀錄永遠打不完、資源永遠不夠用，這是結構的問題，不是你的錯。今天只要有把最迫切的事處理掉就已經滿分了，下班時間一到，就帥氣地關機閃人吧！","tip":"在便利貼寫下明天早上第一件要做的事，寫完就關電腦，別把焦慮帶回家。"},
+  {"id":"p5-5","title":"#冬日暖茶","body":"喝杯熱的吧，暖意慢慢從掌心傳進心裡最實在！雖然飲料沒辦法馬上變出奇蹟幫你清空案量，但現在就去買杯喜歡喝的，用這點真實的小小快樂陪自己撐過低電量的今天！","tip":"現在就起身去倒杯溫水或買杯熱飲，給自己十分鐘純粹喝飲料滑手機的時間。","festive":true},
+ ]},
+ {level:10,cards:[
+  {"id":"p10-1","title":"#訊息先等等","body":"手機和通訊軟體一直跳通知，沒完沒了，讓人整天處於備戰狀態、心累到不行。其實大部分的訊息晚半小時回，很多事情還是照樣能處理；先放著吧，喘口氣、照你自己的節奏來最重要！","tip":"寫紀錄或需要專注時，先把非緊急通知關掉，別讓自己隨時處於被召喚模式。"},
+  {"id":"p10-2","title":"#肩膀鬆一點","body":"你會這樣嗎？不知不覺肩膀又聳得跟耳朵一樣高了？如果你也會，那很可能你也替太多人的生活用力過猛了，把力氣收回給自己，站起來打個大哈欠、伸個懶腰，讓緊繃整天的身體下班吧！","tip":"每打完一筆個案紀錄，就強迫自己站起來走動一下、去趟洗手間再坐下。"},
+  {"id":"p10-3","title":"#有人一起走","body":"當待辦清單跟核銷單據堆得跟山一樣高，覺得無力、想翻白眼都是再正常不過的反應。你不需要一個人單打獨鬥，這條路上還有很多正在同條船上划槳的夥伴陪你！","tip":"休假或交班前把重點摘要寫清楚就好，放心把接力棒交出去，別在休假時遠端遙控。"},
+  {"id":"p10-4","title":"#不必全接住","body":"你的同理心很珍貴，但你的心理容量也是有限的。面對超出專業範圍或自己已經快滿出來的情緒，坦白說出「我現在接不住了」一點也不丟臉，這才是最健康的界線！","tip":"覺得快被案量淹沒時，主動跟督導約個短談，討論看看能不能暫緩派案或喘息。"},
+  {"id":"p10-5","title":"#歲末減重卡","body":"走到年底，各種結案報告、評鑑資料和年末關懷全擠在一起，背在身上的石頭特別沉。不屬於你的責任就大膽卸貨吧！做起來不舒服的職缺讓你有念頭離職，就勇敢做決定吧！有時候真的要相信自己的直覺。","tip":"列出手邊三件最讓你阿雜的工作，挑一件找主管或同事討論重新分工的可能。","festive":true},
+ ]},
+ {level:15,cards:[
+  {"id":"p15-1","title":"#收工的允許","body":"老實說，社工的工作這輩子都不可能「全部做完」。別再拿還沒清掉的待辦清單折磨自己了！你今天真的已經夠拚了，下班時間一到，請給自己一張準時打卡、頭也不回的通行證吧！","tip":"設一個「準備收書包」的鬧鐘，時間一響就開始收尾，別再臨時開新戰場。"},
+  {"id":"p15-2","title":"#你的界線有重量","body":"遇到臨時插隊的請託或那句最可怕的「順便幫個忙」，心裡覺得超阿雜、不想答應是很正常的直覺！你的時間和精力不是免費資源，先顧好自己手上的事，沒空就直接說沒空！","tip":"接到臨時請託先別急著說好，練習回一句：「我先對一下手邊的急件再回覆你。」"},
+  {"id":"p15-3","title":"#補水小鈴鐺","body":"忙著提醒案家按時吃飯、記得回診，結果自己整天水沒喝兩口、憋尿到下班，這是不是你的日常？拜託今天把自己也放進關懷名單裡吧，你才是你最該優先服務的對象！","tip":"把裝滿水的水壺直接放在鍵盤旁邊，每次存檔就順手喝兩大口。"},
+  {"id":"p15-5","title":"#小步也算數","body":"電量只剩 15% 的時候，能把今天穩穩撐過去就已經是一大勝利了！今天就算只打通一通電話、只寫完半頁紀錄，那一小步也算數，不用靠清空整張清單來證明自己的價值。","tip":"待辦就讓它們在紙上過夜吧。"},
+ ]},
+ {level:20,cards:[
+  {"id":"p20-1","title":"#紅燈旁的擁抱","body":"放過自己一馬吧！電量亮紅燈了，現在大概本身就超級燃燒內力了吧！自我評分只有20%，我都懷疑是灌水才有20%，今天別再逼自己衝刺了，放慢半拍吧。","tip":"非十萬火急的電話和訊息先放旁邊，等下午有空再一口氣慢慢回。"},
+  {"id":"p20-2","title":"#減載許可卡","body":"當案量多到讓你每天一睜開眼就難受，這絕、對、不、是你該獨自承受的，超過極限的警訊大聲說出來吧，我們該為自己倡議，我們值得為自己倡議一次，我們一起吧！你沒力氣，我也會繼續替你說！","tip":"把爆表的案量攤開來找督導談談減載，別一個人悶著頭硬吞。"},
+  {"id":"p20-3","title":"#暖光交班卡","body":"接住這座城市不是你一個人的責任，那些政客們講得多好聽啊，走出辦公室大門那刻，把公事通通關在門後吧，我們不是父母官，上班時我們是串聯資源的社工，下班後的我們一起擔任快樂的普通人！","tip":"確認好緊急接應窗口後就帥氣閃人，今晚誰傳公事訊息都先放生！"},
+ ]},
+ {level:25,cards:[
+  {"id":"p25-1","title":"#拒絕情勒防火牆","body":"別人的「很急、拜託順便一下」最容易讓人一秒心軟、默默把爛攤子往自己身上攬！踩個煞車吧，守住自己的容量啊，否則要一起溺水了啊～～～（呼喊再呼喊","tip":"接到臨時請託先別急著說好，練習回一句：「我先對一下手邊的急件再回覆你。」"},
+  {"id":"p25-2","title":"#午後補給杯","body":"我下午大腦常常直接當機、看每個字都認識，但連起來完全看不懂，你如果也有這種狀況，真的不是你的問題！去補點血糖、買杯飲料或吃點零食吧！別猶豫！","tip":"抽屜隨時囤幾樣你愛吃的零食，精神一掉就直接開吃，別跟肚子過不去！"},
+ ]},
+ {level:30,cards:[
+  {"id":"p30-1","title":"#待辦排序籤","body":"每一通電話、每一封文都喊十萬火急，難免慌到不行，但是事情總有優先次序的，有些讓它們乖乖排隊吧，有時候也是要讓他人學習不是吵就有糖吃，真的，有些事情該讓他排隊的，就放著吧。","tip":"只做今天真正押死線的那幾件事，做完就算過關，別自己幫自己加戲！"},
+  {"id":"p30-2","title":"#熱飯優先卡","body":"忙了整個上午，中午絕對要好好坐下來吃口熱飯，就是給自己最實在的照顧！工作永遠追著跑，但胃痛是自己的，為自己心疼吧，說什麼都要把吃飯時間牢牢留給自己！吃飯皇帝大！","tip":"中午時間一到就先停下手邊工作去吃飯，天大的急事也等吃完這口再說！"},
+ ]},
+ {level:35,cards:[
+  {"id":"p35-1","title":"#協作敲門卡","body":"跨網絡協調有時候真的磨人到讓人想翻白眼，互踢皮球更是日常。溝通卡住絕、對、不、是、能力不夠，找窗口或夥伴一起對焦，不要把全宇宙責任扛下！宇宙不會感謝你！","tip":"遇到踢皮球或卡關時先深呼吸，找同組夥伴吐口苦水再一起想對策！"},
+  {"id":"p35-2","title":"#界線練習紙","body":"跟案家或合作單位說清楚「這不在服務範圍」有時候需要一點勇氣。但每次堅定地畫出界線，其實是保護他人，也在保護自己，別把別人的課題全背在自己肩上。","tip":"遇到超出服務範圍的請託，微笑且堅定地拒絕，不用替沒辦法幫忙感到內疚！"},
+  {"id":"p35-3","title":"#年末鬆綁券","body":"回頭看這一年，你真的已經扛下並完成了好多硬仗！趁著年底盤點一下手邊的業務，不屬於你的責任就大膽卸貨吧，要相信自己有底氣可以談，調整好再跨進新的一年吧！","tip":"這週挑一件最讓你阿雜的額外負擔，開口找督導或同事討論重新分工！"},
+ ]},
+ {level:40,cards:[
+  {"id":"p40-1","title":"#交接安心卡","body":"休假或下班前最怕腦袋還在幫案子演練各種突發劇本！把該交接的重點交代清楚，放心吧，只有真正放手、切斷連線，才能換到踏實的休息！該下班下班、該吃飯吃飯，拜託啦！","tip":"休假或下班前確認好緊急接應窗口，走出辦公室就別再盯著群組看！"},
+  {"id":"p40-2","title":"#今日及格線","body":"別犯毛病把「100 分完美」當成「60 分及格」逼自己了啦！只要今天最核心的事有處理到，就已經過關了，剩下請大方劃上本日停止線，放過自己吧！","tip":"今天只要完成最關鍵的一兩件事就可以心安理得收工，別拿完美主義折磨季幾！"},
+  {"id":"p40-3","title":"#冬日補光卡","body":"年末天黑得特別快，走出辦公室已經一片黑，總容易特別難過，忙了一整天該有個溫柔的結尾，下班路上慢下來買點喜歡吃的、想很久的東西就下單當犒賞，幫自己補點光吧！","tip":"下班故意不趕那一班車，繞去買份熱點心或好喝的飲料再回家！"},
+ ]},
+ {level:45,cards:[
+  {"id":"p45-1","title":"#下班界線小結界","body":"45% 這種不上不下的電量最容易騙人，讓你以為「好像還能再撐一下」就把自己燒乾！拜託別在今天上演燃燒生命的戲碼了，沒寫完的東西留給明天的自己傷腦筋就好，今晚屬於你！","tip":"下班時間一到直接關機閃人，別站在位置上多滑兩分鐘公文或信箱！"},
+  {"id":"p45-2","title":"#充電散步券","body":"寫報告寫到腦袋打結、盯螢幕盯到眼神死的時候，硬黏在椅子上通常也擠不出半個字！不如直接站起來出去廁所或茶水間晃一下吧，看看無關工作的風景（？讓腦袋重開機。","tip":"下午卡關時去樓下或附近繞五分鐘，順便買杯飲料或小點心當作外勤獎勵。"},
+  {"id":"p45-3","title":"#分工補給包","body":"工作現場本來就到處都是灰色地帶，卡住的時候找人一起吐苦水、腦力激盪說不定就能找到正解！我們又不是全知全能的超人，卡住的時候適時把難題丟出來吧，腦細胞會感謝你ＸＤ","tip":"卡關超過十五分鐘就直接敲隔壁同事求救，別給我自己悶著頭硬鑽牛角尖！"},
+  {"id":"p45-4","title":"#訊息回覆窗","body":"是社工，不是 24 小時隨傳隨到的即時客服人員！別讓跳個不停的通知把你的大腦切得支離破碎，非十萬火急的訊息先讓它飛吧！飛一會兒吧，照舒服的步調回覆就好，天不會塌，真的。","tip":"把通訊軟體視窗縮小、通知調靜音，專心把眼前的事弄完再一次看訊息。"},
+  {"id":"p45-5","title":"#暖杯歲末卡","body":"整年忙著接住別人的情緒、替別人奔走，現在先替自己買杯喜歡喝的吧！想不到的話我推薦蘋果紅茶！路上順便想想今年在快撐不住時，是哪位隊友拉了你一把？別寫什麼肉麻感謝了，直接敲他要不要也來一杯ＸＤ","tip":"傳訊息給今年曾神救援你的夥伴，約一場「嚴禁聊案子」的聚餐或手搖局！"},
+ ]},
+ {level:50,cards:[
+  {"id":"p50-1","title":"#半格續航卡","body":"電量剛好停在最真實的 50%——還有一半力氣能穩穩做事，但也隱約飄出一股想下班的疲倦！趁現在腦袋還算清醒，趕快把接下來的行程鬆綁一下，千萬別再手癢往空檔裡塞事了！","tip":"看一眼下午和明天的行程表，太趕的安排直接往後挪，留點呼吸空間給季幾！"},
+  {"id":"p50-2","title":"#專注小時段","body":"每天被電話、臨時訪客跟群組訊息輪番轟炸，還能靜下心把事情處理完的你真的超強！希望今天能替自己守住一段「誰都別來吵我」的安靜時光，舒舒服服做完就準時收工！","tip":"戴上耳機、掛上忙碌中，把這段時間徹底留給自己安靜把進度收尾。"},
+  {"id":"p50-3","title":"#夥伴討論卡","body":"遇到兩難的卡關狀況時，最怕一個人坐在電腦前越想越內耗！你不用當全宇宙的救世主，把阿雜的難題丟出來跟同組夥伴一起吐槽討論，有人陪你分擔一點重量，解法說不定就自己冒出來了！","tip":"找個信任的夥伴在茶水間聊十分鐘，把卡在心裡的煩躁大聲講出來！"},
+  {"id":"p50-4","title":"#身體掃描券","body":"敲鍵盤的手腕、盯螢幕的眼睛，還有陪你跑外勤的腰背，全都默默陪你硬扛了一整年！現在先停下來掃描一下全身，看看哪裡又硬得像石頭，趕快起身大伸懶腰、讓身體喘口氣吧！","tip":"離開螢幕去走動三分鐘、轉轉脖子，上個廁所喝口水！約社工來去走走打球也行ＸＤ"},
+ ]},
+ {level:55,cards:[
+  {"id":"p55-1","title":"#節奏調音卡","body":"今天手邊還有超過一半的電力，不用急著衝百米，抓個自己最順手的配速慢慢滑行就好！把需要動腦的事趁精神還行先解決掉，剩下的時間就可以輕鬆收尾、等著準時下班啦！","tip":"今天不強求一口氣做完所有事，挑一件你現在最順眼的慢慢弄就好，累了就先去喝口水！"},
+  {"id":"p55-2","title":"#逃生口袋卡","body":"平時幫案家找了那麼多社會資源，今天電量有 55%，該輪到你打開自己的「下班逃生口袋名單」了吧！哪間店最近想吃、哪部劇還沒追、哪裡適合發呆放空，下班直接衝去兌換快樂！","tip":"現在就決定今晚下班後要吃什麼好料或去哪裡逛逛，給自己一點期待！"},
+  {"id":"p55-3","title":"#疑問放生卡","body":"實務現場本來就有十萬個為什麼，有些結構問題想破頭也無解，真的不是你思考不夠深！今天就別再自己跟自己過不去了，解決不了的疑惑先丟給督導、丟給長官或明天再說吧，放過大腦吧！過熱了啦！！！","tip":"把想不通的卡點寫在便利貼上留在辦公桌，走出大門就別再帶回家想！"},
+ ]},
+ {level:60,cards:[
+  {"id":"p60-1","title":"#界線續航券","body":"今天電量來到舒服的 60%，思緒清楚、行動力也在線！不過社工最容易犯的錯就是「狀態一好就把行程塞爆」，記得把吃飯、喝水跟發呆轉場都算進去，千、萬、不、要、把自己操到見底啊～～～","tip":"行程跟行程之間留十分鐘，喝口水、放空一下，慢慢準備下一站。"},
+  {"id":"p60-2","title":"#小進展收藏卡","body":"助人工作裡的改變常常慢到讓人懷疑人生，甚至還會進兩步退一步。你能耐著性子陪在旁邊、沒被無力感打敗，這份穩定本身就已經超厲害了，今天別再拿高標準苛責自己啦！","tip":"下班後徹底關掉「助人者雷達」，今晚誰的人生課題都先跟你無關！"},
+  {"id":"p60-3","title":"#同行交換卡","body":"趁今天自己還有點餘裕，找旁邊的夥伴聊聊天、交換一下最近發現的美食或偷懶省力小撇步吧！同溫層之間的幹話與取暖超補血，聊完保證瞬間覺得人間又值得了一點！不想聊就找個朋友互相瘋狂傳廢片吧（蛤","tip":"趁茶水間或午休跟同事聊十分鐘廢話，順便揪團訂杯下午茶飲料！"},
+  {"id":"p60-4","title":"#選擇緩衝卡","body":"精神不錯的時候，最容易因為「好像還行」就一口答應別人的臨時請託！但狀態好依然擁有說不的權利，先攤開自己的行程表看一眼再決定，別讓好心情變成加班做功德的開始！","tip":"有人想臨時塞事過來時，先練習回一句「我這週已經滿了沒辦法接喔」！"},
+ ]},
+ {level:65,cards:[
+  {"id":"p65-1","title":"#穩定步調卡","body":"65% 簡直是魔幻的黃金電量——不用像 100% 那樣硬撐著衝刺，也沒有低電量的焦慮感（？今天就別趕進度、當救火隊了吧，照最舒服的步調滑行，從容的滑過年底吧！","tip":"午餐時間放下手機跟公事，去吃一頓平時覺得「要排隊好麻煩」的想吃午餐吧！"},
+  {"id":"p65-2","title":"#服務導航卡","body":"平時在系統跟各種規定裡替別人找路找得夠辛苦了，今天電量有 65%，是時候輪到你幫自己導航去想去的地方！下班前別再「順手」處理公事了，你要做的是「放手」下班啦！","tip":"下班故意繞一條沒走過的路回家，或是去逛逛超商、書店隨便晃晃不買也沒關係。"},
+  {"id":"p65-3","title":"#會議聚焦券","body":"今天腦袋就算還轉得動、有餘裕應付那些落落長的討論，但請記住：你有餘力聽大家講話，不代表你要把所有人的待辦事項都攬回家！時間到先拍拍屁股離開了吧，別把別人的焦慮帶走！","tip":"會議一結束立刻關掉筆記本去上個廁所、喝口水，把剛剛的討論內容留在會議室裡。"},
+  {"id":"p65-4","title":"#陪伴留白卡","body":"平時聽了那麼多人的故事，今天電量還可以，該好好「陪伴與留白」的對象就是你自己了！不用急著把每個空檔都塞滿社交或行程，留一段什麼都不做、純粹發呆放空的時間給自己！","tip":"今晚睡前留十五分鐘純發呆、聽喜歡的歌或伸展，什麼有生產力的事都別忙了！"},
+  {"id":"p65-5","title":"#歲末同行卡","body":"這一年能撐過來，背後一定有幾個懂你笑點也懂你崩潰點的同溫層夥伴！趁今天精神還不錯，別再聊沉重的案子了，約出來一起吃頓好的、大聊廢話才是最棒的年末充電ＸＤ","tip":"現在就敲那個最懂你的社工朋友或同事，約一場「嚴禁聊工作」的晚餐或手搖局！","festive":true},
+ ]},
+ {level:70,cards:[
+  {"id":"p70-1","title":"#分工協調券","body":"最怕那種「大家都有共識但沒人知道誰要做」的會議結尾，最後莫名其妙全變成社工的功課！今天有 70% 電量底氣足，把界線與權責攤開講清楚超重要——別人的責任就還給別人，你不需要替全宇宙扛責！拜託～～～","tip":"有70%電量不等於就要幫長官同事多扛工作，電量留給自己週末培養運動習慣吧，健康NO.1"},
+  {"id":"p70-2","title":"#逃離盲盒卡","body":"跨單位轉介跟找資源有時候真的像在開驚喜盲盒，電話轉接八百層、每個窗口說法還不一樣，查到懷疑人生也完全正常！今天別再逼自己當全能人肉資料庫了，問不到就放過自己，你只是一個人類社工而已！","tip":"下班後關掉所有查詢分頁，去逛逛超商或夜市開點真正好玩的食物盲盒吧！"},
+  {"id":"p70-3","title":"#順風收工卡","body":"難得遇到腦袋清楚、手速飛快的順風日，平常卡半天的東西今天居然順順搞定了！拜託別趁著還有餘裕又去開新戰場，直接收工去喝杯飲料、享受這份難得的餘裕才划算！","tip":"手邊進度一告一段落就準時關機，別自己幫自己加戲加班！"},
+  {"id":"p70-4","title":"#緩衝守護券","body":"今天電量還行，千萬別因為「看到行事曆有空格」就手癢，塞滿工作，更絕、對、不、要隨便被別人借走時間！那段空白是你應得的喘息空間，留給季幾！！！（激動語氣看出來了嗎）","tip":"行事曆上好不容易空出來的時段，直接鎖起來當作「誰都別來吵我」的充電時間。"},
+ ]},
+ {level:75,cards:[
+  {"id":"p75-1","title":"#放過硬骨頭","body":"75% 的好電量很珍貴，不用每次精神不錯就逼自己去啃最痛苦的待辦事項！有時候先挑幾件比較順手輕鬆解決也是可以的ㄅ適時把力氣留著下班去運動、追劇或吃頓好料！讚！","tip":"下班前留十分鐘泡杯熱茶慢慢喝，把今天的好心情穩穩收進口袋裡。"},
+  {"id":"p75-2","title":"#行程緩衝章","body":"今天行程跑得還可以，趁現在心情還輕鬆，傳幾則廢片給同事好了（蛤？？？沒啦，我是要說！請記得別把自己逼得像在趕最後一班高鐵！你值得從容地再緩一下、躺一下、耍廢一下。","tip":"看一眼明天的時間表，太緊的行程直接拉開，留點空白給自己喘氣。"},
+  {"id":"p75-3","title":"#新年步調卡","body":"跨年許願不用寫什麼「明年要成為更專業的助人者」太官了、太官了，挑件能讓你爽快的事情吧！想不到就把「善待自己、準時下班」排進第一順位，這才是最棒的新年開始ㄛ","tip":"現在就打開行事曆，先把明年想請的假或想去的放鬆行程先框進去！","festive":true},
+ ]},
+ {level:80,cards:[
+  {"id":"p80-1","title":"#滿格界線守門員","body":"誰說精神好、有餘裕就一定得留下來加班？今天高效把該做的事搞定，時間一到準時打卡閃人，把這份 80% 的好狀態留給下班後的自己跟生活，這才是真正的專業大人！","tip":"下班時間一到俐落關電腦，去運動、吃大餐或徹底耍廢都超棒！"},
+  {"id":"p80-2","title":"#直覺雷達星","body":"這一年在各種混亂現場打滾下來，你早就不知不覺練就一身「一眼看穿問題核心、知道什麼時候該放手」的敏銳直覺！不用誰來幫你打分數，能穩穩走到今天的你其實超級厲害！我再強調一次：你超強！","tip":"相信自己的直覺，今天覺得累了就休息、覺得不對勁就果斷設下界線！"},
+  {"id":"p80-3","title":"#下班切換鍵","body":"這一年已經動腦分析夠多別人的生命了，難得有 80% 好精神，拜託別拿來寫什麼檢討筆記！把大腦的分析模式關掉，下班後當個單純吃喝玩樂的普通人吧！你有多久沒有打從內心說：爽啦！了啦～","tip":"今晚把腦袋清空，追一部無腦喜劇或聽喜歡的歌，什麼正事都別想！"},
+ ]},
+ {level:85,cards:[
+  {"id":"p85-1","title":"#工作留白章","body":"電量來到 85% 確實很爽，但千萬別因為今天效率超高、早早做完事，就傻傻舉手幫別人扛急件！難得有多出來的空白時間，先提醒自己上班時間記得喝水上廁所吧，你沒有義務把每一分鐘都奉獻給工作！","tip":"下午茶時間直接開團訂飲料，或是躲去茶水間慢慢泡杯熱飲放空十分鐘。"},
+  {"id":"p85-2","title":"#團隊補給站","body":"手邊好用的表格範本或避雷小撇步，不用搞什麼正經八百的經驗傳承，直接丟給快崩潰的同事救急就好！能幫彼此省下加班時間的才是真愛，省下來的力氣大家一起準時回家！","tip":"把你覺得超省事的小技巧丟給同組夥伴，順便問一句「今晚要不要一起去吃好料？」"},
+  {"id":"p85-3","title":"#下班去哪裡","body":"今天心情穩、電量足，最該把選擇權還給下班後的自己！平時一收工就累到只想回家當一灘泥，今天難得還有力氣，不如選間想吃很久的店、或去逛逛街買點喜歡的東西，好好當個快樂的普通人吧！","tip":"下班後換你行使選擇權：想吃什麼、想去哪裡逛，完全照自己的心情決定！"},
+  {"id":"p85-4","title":"#無痛切換鍵","body":"85% 的好狀態，最適合練習「電腦一關、大腦同步下線」的快樂魔法！走出辦公室大門那一刻起，那些還沒結的案子、還沒回的訊息就先留在裡面過夜吧，今晚的你只負責專心享受自己的生活！","tip":"下班鐘聲一響準時打卡，去吃一頓平常下班太累懶得繞過去吃的美食！"},
+  {"id":"p85-5","title":"#年末感謝燈","body":"走到歲末年終，回頭想想今年在快沒電時拉過你一把、陪你一起大罵系統的那些神隊友吧，我們常常在講優勢觀點，也是時候可以回到自己身上去回顧一些正向的好事，下一年繼續前行！","tip":"傳訊息給今年最罩你的夥伴，約一場「只准吃喝大笑、不准聊案子」的年末聚餐！","festive":true},
+ ]},
+ {level:90,cards:[
+  {"id":"p90-1","title":"#續航規劃卡","body":"電量高達 90%，大概是神清氣爽、戰鬥力滿點吧！這股好精神可不是讓你拿來燃燒生命做功德的，趕快把該處理的事俐落處理，剩下電力留給下班後運動、追劇、躺下耍廢ＸＤ","tip":"今晚去流一場汗、散個步，或是舒舒服服躺在沙發上廢到底，怎麼開心怎麼來！"},
+  {"id":"p90-2","title":"#快樂電量保留卡","body":"今天有 90% 的電，連下班後要吃什麼都想得出來了！這份好精神很珍貴，先別自動轉成「我可以再幫忙一下」。把電留給喜歡的歌、喜歡的飯，還有不用看任何人臉色的自己！","tip":"下班前先想好今晚最期待的一件小事，到點就去享受，不用等所有待辦都清空。"},
+  {"id":"p90-3","title":"#週末快樂預約卡","body":"趁今天電量還有 90%，快幫週末的自己預約一點快樂吧！平常光應付工作就夠忙了，喜歡的店、想看的電影、睡到自然醒，都值得在行事曆上有一席之地。這次先排自己的，不用附上申請理由ＸＤ","tip":"打開行事曆，先圈一段週末不接工作訊息的時間，安排一件純粹讓你開心的事。"},
+ ]},
+ {level:95,cards:[
+  {"id":"p95-1","title":"#滿血輸出守護符","body":"95% 的滿血狀態在社工界簡直跟稀有 SSR 卡一樣珍貴！好好享受今天這種思緒飛快、看什麼都順眼的流暢感吧，但記住：滿血是用來讓你下班後更有力氣快樂的，絕對不是拿來加班的！","tip":"就算今天精神好到像喝了三杯美式，下班時間一到照樣準時閃人！"},
+  {"id":"p95-2","title":"#新年續航計畫","body":"回頭盤點這一年，那些讓你覺得「天啊這份工作快把我逼瘋了」的時刻，其實都在幫你篩選出真正重要的底線！新的一年不用立什麼偉大志向，只要記得一件事：誰都別想輕易消耗你的快樂！","tip":"現在就打開行事曆，把明年想請的假、想去的旅行或放空日先圈起來！","festive":true},
+ ]},
+ {level:100,cards:[
+  {"id":"p100-1","title":"#滿格休息券","body":"恭喜抽中傳說級 100% 滿電狀態！難得能量滿格，千萬別拿去幫單位衝什麼業績或加班做功德，快把這份滿血體力留給下班後的自己——去運動、去逛街、去吃頓大餐，盡情揮霍你的好精神！","tip":"滿電也要照常享受完整的午休與準時下班，下班後去好好大玩一場！"},
+  {"id":"p100-2","title":"#新年起步卡","body":"趁著現在狀態絕佳、心情超好，替明年的自己許一個最實際的願望吧！不用什麼「成為更專業的助人者」那種官方口號，只要「準時下班、薪水準時入帳、遇到好相處的夥伴」就超級完美！","tip":"今晚早點洗洗睡，或是追劇追到爽，用最舒服的方式迎接接下來的好日子！"},
+  {"id":"p100-3","title":"#跨年暖光禮","body":"謝謝你這一年在這麼不容易的環境裡，依然沒有失去幽默感、也還願意好好照顧自己！新的一年，祝你案量合理、核銷一次過、休假沒人吵，身邊永遠有懂你的夥伴跟吃不完的美食！","tip":"現在就訂好跨年或連假的聚餐餐廳，好好期待屬於你的假期吧！","festive":true},
+ ]},
+];
+const $ = id => document.getElementById(id);
+/* 小卡插圖共用向量路徑，網頁與 PNG 使用同一組圖。 */
+const ART = [
+ // 熱飲
+ [
+ ["M36 47h72v22q0 23-36 23T36 69Z","#bd6150","#f4c77d",2],
+ ["M108 51q28-2 23 15t-24 13","none","#f4c77d",5],
+ ["M33 94q39 13 81 0","none","#e4b972",3],
+ ["M52 37q-9-9 2-17 M72 35q-9-9 2-20 M91 36q-8-8 2-16","none","#f5d69a",2],
+ ["M68 60l5 6 5-6q8-8 12 1 3 7-17 19-20-12-17-19 4-9 12-1Z","#f4c77d","none",0]
+ ],
+ // 禮物
+ [
+ ["M39 51h82v48H39Z","#bd6150","#f4c77d",2],
+ ["M34 40h92v16H34Z","#d27459","#f4c77d",2],
+ ["M73 40h14v59H73Z","#f2c87e","none",0],
+ ["M80 40q-36-1-31-17 6-16 31 17 23-33 31-17 7 16-31 17Z","none","#f4c77d",4],
+ ["M22 48l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M135 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z","#f4c77d","none",0]
+ ],
+ // 聖誕樹
+ [
+ ["M72 90h16v15H72Z","#986848","none",0],
+ ["M80 14l-21 29h10L44 70h13L35 95q45 12 90 0l-22-25h13L91 43h10Z","#498360","#a2c794",2],
+ ["M61 42q20 11 37 4 M51 67q30 15 55 4 M42 88q37 13 76 0","none","#f1c47b",2.5],
+ ["M80 3l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z","#f4c77d","none",0],
+ ["M72 51a4 4 0 1 0 0 .1 M93 65a4 4 0 1 0 0 .1 M61 80a4 4 0 1 0 0 .1","#d87865","none",0]
+ ],
+ // 雪人
+ [
+ ["M80 52a26 26 0 1 0 0 52 26 26 0 1 0 0-52Z","#dae8df","#a5c5b5",2],
+ ["M80 18a22 22 0 1 0 0 44 22 22 0 1 0 0-44Z","#f5f0df","#a5c5b5",2],
+ ["M59 31q0-23 21-24 22 0 22 24Z","#c35f4f","#f2c47e",1],
+ ["M56 28h48v7H56Z","#f4e8d0","none",0],
+ ["M61 58q19 7 38 0l3 8q-23 8-44 0Z M89 63l11 1-2 18-9-3Z","#c35f4f","none",0],
+ ["M71 41a2 2 0 1 0 0 .1 M88 41a2 2 0 1 0 0 .1 M80 76a3 3 0 1 0 0 .1 M80 88a3 3 0 1 0 0 .1","#34483f","none",0],
+ ["M78 44l14 4-14 3Z","#e7984b","none",0],
+ ["M74 53q6 5 12 0 M55 77L37 64l-5-8 M105 77l18-13 5-8","none","#99754e",2.5]
+ ],
+ // 圍巾與雪花
+ [
+ ["M39 32q0-16 41-16t41 16v21q-42 19-82 0Z","#c35f4f","#f0bf77",2],
+ ["M72 59l25-3 9 44-25 4Z","#d2765d","#f0bf77",2],
+ ["M43 39q36 14 75 0 M43 48q36 14 75 0 M81 79l20-4 M84 90l20-4 M83 103l2 9 M90 102l2 9 M98 101l2 9","none","#f2c77f",2],
+ ["M129 20v25 M118 26l22 13 M140 26l-22 13 M18 64v20 M9 69l18 10 M27 69L9 79","none","#d8e9df",2]
+ ],
+ // 暖燈
+ [
+ ["M72 16q-4-11 8-12 12 1 8 12 M62 26h36l-5-10H67Z","none","#f0c47d",3],
+ ["M61 27h38l11 62H50Z","#e4ac54","#f7d897",2],
+ ["M59 30l-9 59h60L99 30 M71 30l-5 59 M89 30l5 59","none","#76583a",2],
+ ["M47 89h66v9H47Z","#bb7851","#f0c47d",2],
+ ["M80 44q-18 22-7 32 9 10 17-2 6-10-10-30Z","#fff1b7","none",0],
+ ["M31 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M128 51l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z","#f0c47d","none",0]
+ ],
+ // 麋鹿
+ [
+ ["M54 58q-17-18-22-6l17 16 M105 58q17-18 23-6l-17 16","#b87e51","#e9bc7b",2],
+ ["M49 60q0-25 31-26 31 1 31 26l-5 26q-26 26-52 0Z","#b87e51","#e9bc7b",2],
+ ["M60 36L44 20 42 8 M46 23l-13-6 M51 28l6-16 M100 36l16-16 2-12 M114 23l13-6 M109 28l-6-16","none","#e5ba78",4],
+ ["M61 62a3 3 0 1 0 0 .2 M99 62a3 3 0 1 0 0 .2","#303b32","none",0],
+ ["M66 79q14-10 28 0l-3 14q-11 7-23 0Z","#eed2a2","none",0],
+ ["M80 76a7 6 0 1 0 0 .2","#d65f4c","none",0],
+ ["M74 91q6 5 12 0","none","#72533c",2]
+ ],
+ // 連指手套
+ [
+ ["M35 55q-9-22 8-33 21-12 35 12l10 23q13-14 20-4 6 9-8 23L74 95 43 83Z","#c65e50","#f3cb87",2],
+ ["M42 75l35 13-6 17-36-13Z","#efd8aa","#f3cb87",2],
+ ["M98 26q21-12 34 4 13 18-1 39l-10 21-32-8-8-17 10-13q-10-18 7-26Z","#649679","#f3cb87",2],
+ ["M91 76l34 10-5 17-35-10Z","#efd8aa","#f3cb87",2],
+ ["M48 43l19 19 M66 43L49 61 M57 37v30 M105 39l18 21 M122 40l-18 20 M113 35v30","none","#f4d595",2]
+ ],
+ // 聖誕襪
+ [
+ ["M76 22h39v52q0 25-29 30l-35 4q-25 1-28-16-3-17 23-24l30-7Z","#c65c4d","#f1c783",2],
+ ["M71 18h49v18H71Z","#f1e2c4","#f1c783",2],
+ ["M24 87q12-8 26 4l4 16q-25 2-30-15Z M96 76q16-7 19-20v20q-1 12-14 20Z","#e9b769","none",0],
+ ["M87 43l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z","#f3d397","none",0],
+ ["M58 84l13 5 M65 77l13 5","none","#f2ca8a",2]
+ ],
+ // 拐杖糖
+ [
+ ["M47 105l-11-5 31-75q8-19 24-14 17 6 12 24l-4 11-11-5 4-12q2-8-5-10-6-2-10 8Z","#f3e3c8","#e6bc78",2],
+ ["M41 84l15 5 M48 65l15 5 M57 44l15 5 M68 24l12 5 M94 15l-6 7 M99 32l-11-4","none","#ca5c4c",5],
+ ["M88 107l-11-5 26-59q8-18 22-13 15 5 10 22l-4 11-10-4 3-11q2-7-4-9-5-1-8 7Z","#f3e3c8","#e6bc78",2],
+ ["M82 91l14 5 M90 72l13 5 M98 54l13 5 M111 34l8 6 M128 45l7 3","none","#ca5c4c",4]
+ ],
+ // 雪花
+ [
+ ["M80 10v98 M37 35l86 50 M37 85l86-50","none","#cde8dd",5],
+ ["M80 30l-12-10 M80 30l12-10 M80 88l-12 11 M80 88l12 11 M55 46l-15 2 M55 46l-5-15 M105 74l15-2 M105 74l5 15 M55 74l-15-2 M55 74l-5 15 M105 46l15 2 M105 46l5-15","none","#a6d6cc",3],
+ ["M80 43l15 9v17l-15 9-15-9V52Z","#e5f0e5","#f3cf87",2],
+ ["M23 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M137 86l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z","#f1c47d","none",0]
+ ],
+ // 花圈
+ [
+ ["M80 15a43 43 0 1 0 0 86 43 43 0 1 0 0-86Z M80 34a24 24 0 1 1 0 48 24 24 0 1 1 0-48Z","#548566","#9bc08a",2],
+ ["M46 33l12 8 M35 53l15 6 M42 76l14-2 M60 92l8-12 M100 92l-8-12 M118 76l-14-2 M125 53l-15 6 M114 33l-12 8 M80 17v14","none","#a1c795",3],
+ ["M48 45a4 4 0 1 0 0 .2 M44 70a4 4 0 1 0 0 .2 M111 46a4 4 0 1 0 0 .2 M106 78a4 4 0 1 0 0 .2","#d5715b","none",0],
+ ["M80 88q-24-19-25-5 0 13 25 9 24 4 25-9-2-14-25 5Z M76 91l-9 18 11-5 5-13 6 18 10-3-14-17Z","#c65c4d","#f2c57c",2]
+ ],
+ // 薑餅人
+ [
+ ["M80 13a18 18 0 1 0 0 36 18 18 0 1 0 0-36Z M64 46l-24-7q-14-3-15 8-1 9 14 15l17 8-11 22q-6 15 5 19 9 4 20-14l10-15 10 15q11 18 20 14 11-4 5-19l-11-22 17-8q15-6 14-15-1-11-15-8l-24 7Z","#bd8656","#edbd7d",2],
+ ["M73 28a2 2 0 1 0 0 .2 M87 28a2 2 0 1 0 0 .2 M80 56a3 3 0 1 0 0 .2 M80 68a3 3 0 1 0 0 .2","#fff0d6","none",0],
+ ["M73 36q7 7 14 0 M35 43l-3 12 M125 43l3 12 M50 91l12 7 M110 91l-12 7","none","#fff0d6",2.5],
+ ["M80 47l-12-5v11l12-5 12 5V42Z","#cd6251","#f1c780",1.5]
+ ],
+ // 雪球
+ [
+ ["M80 12a38 38 0 1 0 0 76 38 38 0 1 0 0-76Z","#385c61","#c9e3d6",3],
+ ["M52 64q28-12 56 0l-3 13q-25 13-50 0Z","#dce8df","none",0],
+ ["M80 29L66 48h7L60 64q20 8 40 0L87 48h7Z","#669875","#b1d3a7",1],
+ ["M58 32l2 4 M99 27l2 4 M48 48l3 2 M94 45l3 2 M68 24l2 3","none","#e3f1e7",2],
+ ["M48 80h64l8 21q-40 8-80 0Z","#ac6652","#f0c37e",2]
+ ],
+ // 雪橇
+ [
+ ["M30 65q8 22 28 22h48q22-1 25-20l-8-6q-4 14-19 14H50Z","#bf5e4d","#efc680",2],
+ ["M36 96h76q19 0 26-14 M48 86l-4 10 M103 87l4 9","none","#eec27a",4],
+ ["M48 44h34v26H48Z","#648f72","#edc27c",2],
+ ["M62 44h7v26h-7Z M45 40h40v8H45Z","#e6b76c","none",0],
+ ["M85 51h25v21H85Z","#d07757","#f0c883",2],
+ ["M95 51h6v21h-6Z","#f0c883","none",0],
+ ["M16 36q15-8 26-3 M18 49l18-3","none","#d8e7de",2]
+ ],
+ // 聖誕帽
+ [
+ ["M35 80q11-51 48-56 36-5 48 26-23-15-42 10l-5 26Z","#c65848","#edbf79",2],
+ ["M32 75q40-9 72 4l-4 18q-34-11-70-3Z","#f0e4cc","#eed2a2",2],
+ ["M126 43a12 12 0 1 0 0 .2","#f4ead6","#e8c488",2],
+ ["M51 63q10-24 29-30","none","#e98a70",3],
+ ["M21 41l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M138 74l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z","#f2c77e","none",0]
+ ],
+ // 冬夜小屋
+ [
+ ["M37 53l43-32 43 32v44H37Z","#a9614d","#f2c780",2],
+ ["M26 55l54-43 55 43-8 8-47-34-46 34Z","#e0e9dc","#b5cdbd",2],
+ ["M72 70h18v27H72Z","#674b38","#e3b574",2],
+ ["M44 62h19v18H44Z M99 62h18v18H99Z","#f0cb79","#efd7a5",2],
+ ["M53 62v18 M44 71h19 M108 62v18 M99 71h18","none","#80583c",2],
+ ["M101 29V17h11v22","#a9614d","#e7bc7d",2],
+ ["M27 100q51-8 106 0","none","#d9e9de",5]
+ ],
+ // 冬日書本
+ [
+ ["M34 33q23-6 46 9 23-15 46-9v52q-23-5-46 10-23-15-46-10Z","#a75448","#eec47c",2],
+ ["M39 29q20-5 41 10 21-15 41-10v49q-20-5-41 10-21-15-41-10Z","#f2e3c4","#d7b98a",2],
+ ["M80 39v49 M47 43q12-1 25 7 M47 53q12-1 25 7 M88 50q12-8 25-7 M88 60q12-8 25-7","none","#ac8b63",2],
+ ["M99 33v24l6-5 6 3V29Z","#bd604d","#e9b96c",1],
+ ["M26 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M135 89l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z","#f1c67e","none",0]
+ ],
+ // 橘片與肉桂
+ [
+ ["M66 24a34 34 0 1 0 0 68 34 34 0 1 0 0-68Z","#da8e43","#f3c575",3],
+ ["M66 31a27 27 0 1 0 0 54 27 27 0 1 0 0-54Z","#f0b45a","#f7d28a",2],
+ ["M66 31v54 M39 58h54 M47 39l38 38 M47 77l38-38","none","#f9d991",2.5],
+ ["M101 40l13-4 17 64-14 4Z M117 36l12-2 12 59-12 3Z","#a76b48","#dbab74",2],
+ ["M114 43l12 51 M128 40l10 47","none","#754b37",2],
+ ["M72 20q9-14 22-10-4 13-22 10Z","#699678","#aac397",1.5]
+ ],
+ // 冬夜星星吊飾
+ [
+ ["M80 8v16 M74 24h12v8H74Z","none","#edc17a",2.5],
+ ["M80 30l13 25 28 4-20 20 5 28-26-13-26 13 5-28-20-20 28-4Z","#d6a150","#f7d48e",2.5],
+ ["M80 41l8 19 22 3-16 15 4 20-18-10-18 10 4-20-16-15 22-3Z","#f0ca79","none",0],
+ ["M80 52v30 M65 65l30 0","none","#fff0b8",2],
+ ["M24 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M136 17l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z","#f1c67e","none",0]
+ ]
+];
+function artFor(){
+ const cardNumber=Number(current.id.split("-").pop())||1;
+ return ART[((level/5)*5+cardNumber-1)%ART.length];
+}
+function showCardArt(){
+ const svg=$("cardArt");svg.replaceChildren();
+ for(const [d,fill,stroke,width] of artFor()){
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  for(const [key,val] of Object.entries({d,fill,stroke,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round"}))path.setAttribute(key,val);
+  svg.appendChild(path);
+ }
+}
+function paintCardArt(ctx,x,y,w,h){
+ ctx.save();ctx.translate(x,y);ctx.scale(w/160,h/120);
+ for(const [d,fill,stroke,width] of artFor()){
+  const path=new Path2D(d);
+  if(fill!=="none"){ctx.fillStyle=fill;ctx.fill(path)}
+  if(stroke!=="none"&&width){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.lineCap="round";ctx.lineJoin="round";ctx.stroke(path)}
+ }
+ ctx.restore();
+}
+const themes = {
+ red:{tone:"#f18b78",rgb:"241,139,120",name:"急需搶救｜低電量紅燈",micro:"先補水、吃點東西，能求援的事先找夥伴一起。"},
+ amber:{tone:"#edbc63",rgb:"237,188,99",name:"省電模式｜勉強運作中",micro:"還在運作中，記得留一點空間給休息和交接。"},
+ green:{tone:"#8cdbb3",rgb:"140,219,179",name:"滿血輸出｜界線守護者",micro:"狀態不錯，照顧好節奏，讓電量穩穩續航。"}
+};
+let level = 45, current = null, busy = false, imageURL = null;
+function themeFor(n){return n<=20?themes.red:n<=60?themes.amber:themes.green}
+function applyTheme(t){document.documentElement.style.setProperty("--tone",t.tone);document.documentElement.style.setProperty("--rgb",t.rgb)}
+function updateLevel(){
+ level=Number($("level").value);
+ const t=themeFor(level);applyTheme(t);
+ document.documentElement.style.setProperty("--level",level/100);
+ $("level").style.setProperty("--pct",level+"%");
+ $("percent").replaceChildren(document.createTextNode(String(level)),Object.assign(document.createElement("small"),{textContent:"%"}));
+ $("percent").classList.remove("bump");void $("percent").offsetWidth;$("percent").classList.add("bump");
+ $("reading").textContent=level+"%";$("status").textContent="【"+t.name+"】";$("micro").textContent=t.micro;
+}
+function pickCard(){
+ const pool=CARD_POOL.find(p=>p.level===level).cards;
+ let choices=pool.filter(c=>c.id!==current?.id);
+ return choices.length ? choices[Math.floor(Math.random()*choices.length)] : pool[0];
+}
+function renderCard(){
+ showCardArt();
+ const t=themeFor(level);applyTheme(t);
+ const egg=Boolean(current.festive);
+ $("resultCard").classList.toggle("egg",egg);
+ $("badge").textContent="🔋 "+level+"% · "+t.name;
+ $("levelCaption").textContent=LEVEL_LABELS[level];
+ $("again").hidden=CARD_POOL.find(p=>p.level===level).cards.length<2;
+ $("kicker").textContent=`✦ 給${level}%電量的你`;
+ $("cardTitle").textContent=current.title;$("bodyText").textContent=current.body;$("reminder").textContent=current.tip;
+}
+async function drawCard(){
+ if(busy)return;
+ $("giftWrap").hidden=true;closeGift();
+ busy=true;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const source=$("measure").hidden?$("result"):$("measure");
+ const drawButton=$("draw"),originalLabel=drawButton.textContent;
+ current=pickCard();
+ drawButton.textContent="✦ 正在替你挑選年末小卡…";
+ drawButton.disabled=true;$("again").disabled=true;
+ // 留一點挑卡時間，再讓原畫面淡出。
+ await new Promise(r=>setTimeout(r,reduced?20:550));
+ source.classList.add("card-transition-out");
+ await new Promise(r=>setTimeout(r,reduced?20:320));
+ $("measure").hidden=true;$("result").hidden=true;$("unseal").hidden=false;
+ $("stationSubtitle").hidden=true;
+ source.classList.remove("card-transition-out");
+ $("envelopeBadge").textContent="🔋 "+level+"% · "+LEVEL_LABELS[level];
+ $("envelopeScene").classList.remove("unsealing","letter-sliding");
+ $("envelopeHint").textContent=envelopePrompt;
+ $("unseal").classList.remove("farewell");
+ $("unseal").classList.remove("arrive");void $("unseal").offsetWidth;$("unseal").classList.add("arrive");
+ $("openCard").disabled=false;
+ $("envelopeTitle").focus({preventScroll:true});
+ $("unseal").scrollIntoView({behavior:reduced?"instant":"smooth",block:"start"});
+ drawButton.textContent=originalLabel;drawButton.disabled=false;$("again").disabled=false;
+ busy=false;
+}
+function setCoverPageCopy(isCover){
+ $("stationBrand").hidden=isCover;
+ $("stationBrand").textContent="✦ 社工來去走走 ✦";
+ $("stationFoot").textContent=isCover?"✦ 社工來去走走 ✦":"✦ 給陪伴別人的你，也留一點電給自己 ✦";
+ $("stationSubtitle").hidden=false;
+ $("stationSubtitle").textContent=isCover?"有一份年末暖意，想線上送給你":"幫自己自評現在還有幾 % 電";
+}
+async function openCard(){
+ if(busy||!current)return;
+ busy=true;$("openCard").disabled=true;
+ window.playChristmasCue?.("envelope");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const wait=ms=>new Promise(r=>setTimeout(r,reduced?20:ms));
+ $("envelopeScene").classList.add("unsealing");
+ $("envelopeHint").textContent="慢慢打開信封…";
+ await wait(950);
+ $("envelopeScene").classList.add("letter-sliding");
+ $("envelopeHint").textContent="把屬於你的小卡抽出來…";
+ await wait(1150);
+ $("unseal").classList.add("farewell");
+ await wait(450);
+ $("unseal").hidden=true;$("foldedStage").hidden=false;
+ setCoverPageCopy(true);
+ $("foldedStage").classList.remove("opening");
+ $("cornerOpen").disabled=false;$("foldedTitle").focus({preventScroll:true});
+ $("foldedStage").scrollIntoView({behavior:reduced?"instant":"smooth",block:"start"});
+ busy=false;
+}
+async function unfoldCard(){
+ if(busy||!current)return;
+ busy=true;$("cornerOpen").disabled=true;
+ window.playChristmasCue?.("card");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ $("foldedStage").classList.add("opening");
+ await new Promise(r=>setTimeout(r,reduced?20:400));
+ setCoverPageCopy(false);$("stationSubtitle").hidden=true;
+ renderCard();$("foldedStage").hidden=true;$("result").hidden=false;
+ $("result").classList.remove("flip");void $("result").offsetWidth;$("result").classList.add("flip");
+ $("result").scrollIntoView({behavior:reduced?"instant":"smooth",block:"start"});
+ await new Promise(r=>setTimeout(r,reduced?20:4000));
+ $("giftWrap").hidden=false;
+ $("cardTitle").focus({preventScroll:true});busy=false;
+}
+let giftTimers=[];
+const giftFullText=$("giftTyped").textContent;
+function typeGift(){
+ const target=$("giftTyped");
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){target.textContent=giftFullText;return}
+ target.textContent="";
+ const chars=Array.from(giftFullText);
+ let i=0;
+ function next(){
+  target.textContent=chars.slice(0,++i).join("");
+  if(i<chars.length)giftTimers.push(setTimeout(next,/[。！？，、]/.test(chars[i-1])?180:45));
+ }
+ next();
+}
+function closeGift(){
+ giftTimers.forEach(clearTimeout);giftTimers=[];
+ $("giftOverlay").hidden=true;
+ $("santaScene").classList.remove("play","delivered");
+ $("giftMessage").hidden=true;
+ $("giftTyped").textContent=giftFullText;
+ $("giftNarration").textContent="好像有人正悄悄走過來…";
+}
+$("giftButton").addEventListener("click",()=>{
+ closeGift();$("giftOverlay").hidden=false;
+ $("giftTitle").focus({preventScroll:true});
+ window.playChristmasCue?.("card");
+ const scene=$("santaScene");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ void scene.offsetWidth;scene.classList.add("play");
+ const later=(fn,ms)=>giftTimers.push(setTimeout(fn,reduced?20:ms));
+ later(()=>{$("giftNarration").textContent="聖誕老人留下了一份小禮物…";scene.classList.add("delivered")},1500);
+ later(()=>{$("giftMessage").hidden=false;typeGift();$("giftNarration").textContent="祝你聖誕快樂、新年快樂！"},3500);
+});
+$("giftClose").addEventListener("click",()=>{closeGift();$("giftButton").focus()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("giftOverlay").hidden){closeGift();$("giftButton").focus()}});
+$("cornerOpen").addEventListener("click",unfoldCard);
+$("openCard").addEventListener("click",openCard);
+$("level").addEventListener("input",updateLevel);
+$("draw").addEventListener("click",drawCard);
+$("again").addEventListener("click",drawCard);
+$("reset").addEventListener("click",()=>{
+ setCoverPageCopy(false);
+ $("unseal").hidden=true;$("foldedStage").hidden=true;$("result").hidden=true;$("measure").hidden=false;current=null;updateLevel();$("level").focus();window.scrollTo({top:0,behavior:"smooth"});
+});
+const decor=document.querySelector(".christmas-decor");
+for(let i=0;i<18;i++){
+ const flake=document.createElement("span");flake.className="flake";flake.textContent=["❄","✧","❅"][i%3];
+ flake.style.left=(i%2===0?1+(i%4)*1.2:94-(i%3)*1.3)+"%";
+ flake.style.top=(110+i*47)+"px";flake.style.fontSize=(12+i%4*3)+"px";
+ flake.style.animationDelay=-(i%7)+"s";decor.appendChild(flake);
+}
+for(const [left,top,color] of [[5,90,"#d8554b"],[91,76,"#d9a94e"],[11,67,"#70b999"]]){
+ const ornament=document.createElement("span");ornament.className="ornament";
+ Object.assign(ornament.style,{left:left+"%",top:top+"px",background:color});decor.appendChild(ornament);
+}
+
+for(let i=0;i<24;i++){
+ const s=document.createElement("span");s.className="spark";s.textContent=i%4===0?"✦":"·";
+ s.style.left=((i*37+7)%97)+"%";s.style.top=((i*83+20)%690)+"px";
+ s.style.fontSize=(i%4===0?10:15)+"px";s.style.animationDelay=-(i%5)+"s";$("sky").appendChild(s);
+}
+updateLevel();
+$("cardCount").textContent=CARD_POOL.reduce((sum,group)=>sum+group.cards.length,0)+" 張";
+const envelopePrompt="已經從"+CARD_POOL.reduce((sum,group)=>sum+group.cards.length,0)+"張小卡之中，挑出了一張想送你的卡片，來拆信吧";
+$("envelopeHint").textContent=envelopePrompt;
+$("enterStation").addEventListener("click",async()=>{
+ if(busy)return;
+ busy=true;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ $("enterStation").disabled=true;
+ $("intro").classList.add("card-transition-out");
+ await new Promise(r=>setTimeout(r,reduced?20:320));
+ $("intro").hidden=true;$("intro").classList.remove("card-transition-out");
+ $("chargeScreen").hidden=false;
+ $("chargeTitle").focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});
+ await new Promise(r=>setTimeout(r,reduced?80:2000));
+ $("chargeScreen").classList.add("card-transition-out");
+ await new Promise(r=>setTimeout(r,reduced?20:320));
+ $("chargeScreen").hidden=true;$("chargeScreen").classList.remove("card-transition-out");
+ $("station").hidden=false;$("station").classList.add("station-arrive");
+ $("stationTitle").focus({preventScroll:true});
+ $("enterStation").disabled=false;busy=false;
+});
+$("backIntro").addEventListener("click",()=>{
+ if(busy)return;
+ setCoverPageCopy(false);
+ $("station").hidden=true;$("station").classList.remove("station-arrive");$("intro").hidden=false;
+ $("unseal").hidden=true;$("foldedStage").hidden=true;$("result").hidden=true;$("measure").hidden=false;current=null;updateLevel();
+ $("introTitle").focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});
+});
+</script>
+<script>
+/* 原生 Canvas 圖卡：座標以固定 1080 × 1920 設計，中文逐字量測換行。 */
+function rounded(ctx,x,y,w,h,r){
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function wrapLines(ctx,text,maxWidth){
+ const lines=[];let line="";
+ for(const ch of text){
+  if(ch==="\n"){lines.push(line);line="";continue}
+  if(line && ctx.measureText(line+ch).width>maxWidth){lines.push(line);line=ch}else line+=ch;
+ }
+ if(line)lines.push(line);return lines;
+}
+function linesAt(ctx,lines,x,y,lh){for(const line of lines){ctx.fillText(line,x,y);y+=lh}return y}
+function star(ctx,x,y,r,color){
+ ctx.fillStyle=color;ctx.beginPath();
+ for(let i=0;i<8;i++){let a=i*Math.PI/4-Math.PI/2,rad=i%2?r*.28:r;let px=x+Math.cos(a)*rad,py=y+Math.sin(a)*rad;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}
+ ctx.closePath();ctx.fill();
+}
+/* 以目前畫面上的卡片位置與文字換行繪製 PNG。 */
+function paintPoster(){
+ const canvas=$("canvas"),ctx=canvas.getContext("2d"),card=$("resultCard");
+ const bounds=card.getBoundingClientRect();
+ if(!bounds.width||!bounds.height)throw new Error("Card is not visible");
+ const egg=Boolean(current.festive),tone=themeFor(level);
+ // 限動外圍延續網頁的深綠底色，卡片本身維持原比例。
+ const outer=ctx.createLinearGradient(0,0,1080,1920);
+ outer.addColorStop(0,"#183b2f");outer.addColorStop(.58,"#102b25");outer.addColorStop(1,"#0c221d");
+ ctx.fillStyle=outer;ctx.fillRect(0,0,1080,1920);
+ const scale=Math.min(1008/bounds.width,1848/bounds.height);
+ const dx=(1080-bounds.width*scale)/2,dy=(1920-bounds.height*scale)/2;
+ ctx.save();ctx.translate(dx,dy);ctx.scale(scale,scale);
+ const w=bounds.width,h=bounds.height,cardStyle=getComputedStyle(card);
+ const radius=parseFloat(cardStyle.borderTopLeftRadius)||25;
+ ctx.save();rounded(ctx,0,0,w,h,radius);ctx.clip();
+ if(egg){
+  const bg=ctx.createRadialGradient(w/2,0,0,w/2,0,Math.max(w,h)*.85);
+  bg.addColorStop(0,"#263f61");bg.addColorStop(.75,"#0c1c34");ctx.fillStyle=bg;
+ }else{
+  const bg=ctx.createLinearGradient(0,0,w*.65,h*.75);
+  bg.addColorStop(0,"rgba("+tone.rgb+",0.17)");bg.addColorStop(.65,"#173329");
+  ctx.fillStyle="#173329";ctx.fillRect(0,0,w,h);ctx.fillStyle=bg;
+ }
+ ctx.fillRect(0,0,w,h);ctx.restore();
+ ctx.strokeStyle=egg?"#e9be72":tone.tone;ctx.lineWidth=1;
+ rounded(ctx,.5,.5,w-1,h-1,radius);ctx.stroke();
+ function rectOf(el){
+  const r=el.getBoundingClientRect();
+  return {x:r.left-bounds.left,y:r.top-bounds.top,w:r.width,h:r.height};
+ }
+ // 使用瀏覽器已排好的每一行文字，避免匯出時重新換行。
+ function drawTextNode(node,style){
+  const raw=node.textContent;if(!raw||!raw.trim())return;
+  const range=document.createRange(),lines=[];let offset=0;
+  for(const ch of raw){
+   range.setStart(node,offset);offset+=ch.length;range.setEnd(node,offset);
+   const r=range.getBoundingClientRect();if(!r.width||!r.height)continue;
+   const last=lines[lines.length-1];
+   if(last&&Math.abs(last.top-r.top)<1&&Math.abs(last.right-r.left)<3){
+    last.text+=ch;last.right=r.right;
+   }else lines.push({text:ch,left:r.left,top:r.top,right:r.right,height:r.height});
+  }
+  ctx.font=style.fontStyle+" "+style.fontWeight+" "+style.fontSize+" "+style.fontFamily;
+  ctx.fillStyle=style.color;ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  const metrics=ctx.measureText("國");
+  const ascent=metrics.fontBoundingBoxAscent||parseFloat(style.fontSize)*.88;
+  const descent=metrics.fontBoundingBoxDescent||parseFloat(style.fontSize)*.12;
+  for(const line of lines){
+   const baseline=line.top-bounds.top+(line.height-ascent-descent)/2+ascent;
+   ctx.fillText(line.text,line.left-bounds.left,baseline);
+  }
+  range.detach();
+ }
+ function drawElement(el){
+  if(el.classList.contains("card-cover"))return;
+  const style=getComputedStyle(el),r=rectOf(el);
+  if(style.display==="none"||style.visibility==="hidden")return;
+  if(el.id==="cardArt"){
+   paintCardArt(ctx,r.x,r.y,r.w,r.h);return;
+  }
+  if(el.classList.contains("badge")){
+   ctx.strokeStyle="rgba("+tone.rgb+",.55)";ctx.lineWidth=1;
+   rounded(ctx,r.x+.5,r.y+.5,r.w-1,r.h-1,r.h/2);ctx.stroke();
+  }
+  if(el.classList.contains("reminder")){
+   ctx.strokeStyle="rgba(255,255,255,.2)";ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(r.x,r.y+.5);ctx.lineTo(r.x+r.w,r.y+.5);ctx.stroke();
+  }
+  for(const child of el.childNodes){
+   if(child.nodeType===Node.TEXT_NODE)drawTextNode(child,style);
+   else if(child.nodeType===Node.ELEMENT_NODE)drawElement(child);
+  }
+ }
+ for(const child of card.children)drawElement(child);
+ ctx.restore();return canvas;
+}
+let exporting=false;
+async function openPreview(){
+ if(!current||exporting)return;exporting=true;
+ try{
+  if(document.fonts) await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1800))]);
+  const canvas=paintPoster();
+  const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
+  if(!blob)throw new Error("PNG");
+  if(imageURL)URL.revokeObjectURL(imageURL);
+  imageURL=URL.createObjectURL(blob);$("previewImage").src=imageURL;$("download").href=imageURL;
+  $("preview").hidden=false;$("close").focus();
+ }catch(e){alert("圖卡產生失敗，請再試一次。")}finally{exporting=false}
+}
+function closePreview(){$("preview").hidden=true;$("export").focus()}
+$("export").addEventListener("click",openPreview);
+$("close").addEventListener("click",closePreview);
+$("preview").addEventListener("click",e=>{if(e.target===$("preview"))closePreview()});
+document.addEventListener("keydown",e=>{
+ if($("preview").hidden)return;
+ if(e.key==="Escape")closePreview();
+ if(e.key==="Tab"){
+  const first=$("close"),last=$("download");
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
+window.addEventListener("pagehide",()=>{if(imageURL)URL.revokeObjectURL(imageURL)});
+</script>
+<script>
+/* 柔和聖誕鐘聲與獨立拆卡音效。音訊全由瀏覽器合成。 */
+(()=>{
+ const toggle=document.getElementById("musicToggle");
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ let ctx=null,master=null,timer=null,playing=false,attempted=false,next=0,step=0;
+ const beat=60/108;
+ // 旋律搭配延音和聲，避免規律敲擊聲。
+ // 明亮的高音鐘琴旋律，和聲只輕輕托住每個樂句。
+ const melody=[
+  [79,0,84,0,83,81,79,0],[76,0,79,0,81,0,79,0],
+  [77,0,81,0,84,83,81,0],[79,0,76,0,74,0,76,0],
+  [79,81,84,0,86,0,84,0],[81,0,79,76,77,0,74,0],
+  [79,0,83,0,81,79,74,0],[76,0,72,0,72,0,0,0],
+  [81,0,84,0,83,81,79,0],[76,0,79,0,84,0,83,0],
+  [81,0,77,0,79,81,84,0],[83,0,79,0,76,0,74,0],
+  [79,81,84,0,83,81,79,0],[77,0,81,0,84,0,81,0],
+  [79,0,77,76,74,0,76,79],[72,0,76,0,79,0,84,0]
+ ];
+ const chords=[
+  [60,64,67],[60,64,69],[65,69,72],[67,71,74],
+  [60,64,67],[65,69,72],[67,71,74],[60,64,67],
+  [57,60,64],[60,64,67],[65,69,72],[67,71,74],
+  [60,64,67],[65,69,72],[67,71,74],[60,64,67]
+ ];
+ const hz=n=>440*Math.pow(2,(n-69)/12);
+ function tone(note,time,duration,volume,bell){
+  if(!note)return;
+  const env=ctx.createGain();env.gain.setValueAtTime(0,time);
+  env.gain.linearRampToValueAtTime(volume,time+(bell?.025:.22));
+  env.gain.exponentialRampToValueAtTime(.0001,time+duration);
+  env.connect(master);
+  const partials=bell?[[1,1],[2,.22],[3.01,.09]]:[[1,1],[2,.16]];
+  for(const [ratio,amp] of partials){
+   const osc=ctx.createOscillator(),g=ctx.createGain();
+   osc.type="sine";osc.frequency.value=hz(note)*ratio;g.gain.value=amp;
+   osc.connect(g);g.connect(env);osc.start(time);osc.stop(time+duration+.03);
+   osc.onended=()=>{osc.disconnect();g.disconnect()};
+  }
+  setTimeout(()=>env.disconnect(),(duration+.15)*1000);
+ }
+ function schedule(){
+  if(!playing||!ctx)return;
+  if(next<ctx.currentTime)next=ctx.currentTime+.04;
+  while(next<ctx.currentTime+.35){
+   const bar=Math.floor(step/8)%melody.length,part=step%8;
+   tone(melody[bar][part],next,beat*1.25,.09,true);
+   if(part===0){
+    for(const note of chords[bar])tone(note,next,beat*3.9,.022,false);
+   }
+   next+=beat/2;step=(step+1)%(melody.length*8);
+  }
+ }
+ function update(){
+  toggle.textContent=playing?"♫ 關閉音樂":"♫ 開啟音樂";
+  toggle.setAttribute("aria-pressed",String(playing));
+  toggle.setAttribute("aria-label",playing?"關閉聖誕背景音樂":"開啟聖誕背景音樂");
+ }
+ function prepareAudio(){
+  if(!AudioContextClass)return false;
+  if(!ctx){ctx=new AudioContextClass();master=ctx.createGain();master.gain.value=.26;master.connect(ctx.destination)}
+  return true;
+ }
+ // 音效可獨立於背景音樂播放。
+ window.playChristmasCue=async kind=>{
+  try{
+   if(!prepareAudio())return;
+   await ctx.resume();
+   const t=ctx.currentTime+.02;
+   if(kind==="envelope"){
+    // 短短的紙張摩擦聲與兩聲柔和鈴響。
+    const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.32),ctx.sampleRate);
+    const data=buffer.getChannelData(0);
+    for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/data.length);
+    const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+    noise.buffer=buffer;filter.type="bandpass";filter.frequency.value=1200;filter.Q.value=.7;
+    gain.gain.value=.045;noise.connect(filter);filter.connect(gain);gain.connect(master);
+    noise.onended=()=>{noise.disconnect();filter.disconnect();gain.disconnect()};noise.start(t);
+    tone(79,t+.15,.7,.13,true);tone(84,t+.36,.8,.10,true);
+   }else{
+    [72,76,79,84].forEach((n,i)=>tone(n,t+i*.115,.85,.11,true));
+   }
+  }catch(e){/* 瀏覽器停用音訊時仍可繼續開卡。 */}
+ };
+ async function start(){
+  attempted=true;
+  if(!AudioContextClass){toggle.hidden=true;return}
+  try{
+   if(!prepareAudio())return;
+   await ctx.resume();playing=true;next=ctx.currentTime+.06;
+   clearInterval(timer);schedule();timer=setInterval(schedule,100);update();
+  }catch(e){playing=false;update()}
+ }
+ async function stop(){
+  playing=false;clearInterval(timer);timer=null;update();
+  if(ctx&&ctx.state==="running")await ctx.suspend().catch(()=>{});
+ }
+ toggle.addEventListener("click",()=>{playing?stop():start()});
+ function firstGesture(e){
+  if(attempted||e.target.closest?.("#musicToggle"))return;
+  start();
+ }
+ document.addEventListener("pointerdown",firstGesture,{passive:true});
+ document.addEventListener("keydown",firstGesture);
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&playing&&ctx)ctx.suspend().catch(()=>{});
+  else if(!document.hidden&&playing&&ctx)ctx.resume().catch(()=>{});
+ });
+ update();
+})();
+</script>
+</body>
+</html>
